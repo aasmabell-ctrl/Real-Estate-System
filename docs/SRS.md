@@ -499,7 +499,8 @@ The workflow shall support:
 Requirements:
 
 - Tenants shall not require permanent accounts.
-- Upload links shall be secure and time-limited.
+- Tenant signing links shall be secure and valid for seven days, with revocation and regeneration supported.
+- Document uploads shall accept PDF, JPEG and PNG up to 20 MB, with server-side file validation.
 - Uploaded documents shall be associated with the correct contract and template version.
 - Uploaded files shall be validated.
 - The original generated contract shall be preserved.
@@ -1146,10 +1147,11 @@ Do not assume all microservices share unrestricted access to a single database.
 ### API documentation
 
 - drf-spectacular.
-- OpenAPI.
+- OpenAPI 3.0.3, using a contract-first approach.
 - Swagger UI.
+- openapi-typescript for frontend API type generation.
 
-Generated frontend API types remain a recommended implementation approach.
+The detailed API specification, service and gateway contracts, event schemas and API acceptance scenarios remain outstanding.
 
 ### Document generation
 
@@ -1193,7 +1195,7 @@ Do not introduce additional infrastructure without approval.
 - PyCharm.
 - Codex.
 - Git.
-- Private GitHub repository.
+- Public GitHub repository (visibility verified 22 December 2026); keep confidential business records, real tenant data and secrets out of Git.
 - GitHub Actions.
 - pytest.
 - pytest-django.

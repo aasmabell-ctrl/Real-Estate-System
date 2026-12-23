@@ -717,7 +717,7 @@ Each event should contain appropriate metadata, including:
 - Relevant entity identifiers.
 - Necessary business payload.
 
-Where appropriate, include aggregate versions or equivalent mechanisms to handle out-of-order events.
+Track aggregate versions to support out-of-order event handling.
 
 Avoid including unnecessary tenant identity information in event payloads.
 
@@ -1113,7 +1113,9 @@ Independent service deployment does not imply infrastructure-level high availabi
 
 The approved interface baseline is REST contract-first with OpenAPI 3.0.3. Browser calls use the Identity and Gateway service under `/api/v1/`; private service interfaces use `/internal/v1/`. The gateway validates Django Allauth Headless sessions and CSRF, strips untrusted identity headers, and forwards scoped signed credentials; service-to-service requests also use scoped credentials. Tenant links are expiring and purpose-specific, uploads are validated and document downloads are authorized by the owning service.
 
-Use drf-spectacular and Swagger UI for documentation and openapi-typescript for frontend types. Use standardized JSON errors, default pagination of 20 and maximum 100, and idempotency for sensitive and financial actions. Use HTTP polling for jobs, not WebSockets; transitions require explicit lifecycle actions. Financial confirmation and allocations remain atomic in Finance. Outboxes and durable inboxes support versioned HTTP events, at-least-once delivery, retries and deduplication; sagas coordinate cross-service workflows. Event schema definitions and API contracts are not yet present in the repository.
+Tenant signing links are valid for seven days and support revocation and regeneration. Document uploads accept PDF, JPEG and PNG up to 20 MB and require server-side validation. The exact internal credential format, signing algorithm, expiry duration, key rotation and Saga coordination remain unresolved.
+
+Use drf-spectacular and Swagger UI for documentation and openapi-typescript for frontend types. Use standardized JSON errors, default pagination of 20 and maximum 100, and idempotency for sensitive, financial and appropriate state-changing actions. Use HTTP polling for jobs, not WebSockets; transitions require explicit lifecycle actions. Financial confirmation and allocations remain atomic in Finance. Outboxes and durable inboxes support versioned HTTP events, at-least-once delivery, retries and deduplication, correlation and causation IDs, and aggregate version tracking; sagas coordinate cross-service workflows. Event schema definitions and API contracts are not yet present in the repository.
 
 Use:
 

@@ -2,11 +2,11 @@
 
 ## Project status
 
-Requirements gathering and architectural planning. DASSO is intended as a private application for Résidence DASSO in Bali, Douala, Cameroon; its GitHub repository is public. One developer leads implementation with Asma responsible for business and data analysis. No application has been scaffolded. Requirements describe intended behaviour, not existing functionality. Approved technology selections remain subject to production and legal validation where stated.
+Requirements gathering and implementation are in progress. DASSO is intended as a private application for Résidence DASSO in Bali, Douala, Cameroon; its GitHub repository is public. One developer leads implementation with Asma responsible for business and data analysis. The local, uncommitted working tree based on `c4500508d7b7b0228597949008469df86ffd27e6` contains the T02/T03 development foundation: four Django service scaffolds, a minimal React shell, PostgreSQL 17 with four isolated local databases, and Caddy development routing. Testing independently passed the corrected T03 implementation, database, security and integration re-review for the 69-path aggregate `4c1523aa21e774a05a5a51b5d840f12e2e4a663d8ce477bae182b7fcb9da96ff`. This foundation is not a business application: login and domain functionality remain unimplemented, CI is pending T04, and the reviewed changes have not been committed, pushed, merged or deployed. Independent review does not constitute owner acceptance. See the [central roadmap status record](docs/PROJECT_ROADMAP.md#feature-status-and-evidence-record) for the separately tracked approval, implementation, review, Git, acceptance and deployment states.
 
 ## Table of contents
 
-The [SRS v1.0](docs/SRS.md), [architecture specification](docs/ARCHITECTURE.md), [architecture decisions](docs/DECISIONS.md) and [database specification](docs/DATABASE.md) are the project design baselines. The database design is proposed and has not been implemented.
+The [SRS v1.0](docs/SRS.md), [architecture specification](docs/ARCHITECTURE.md), [architecture decisions](docs/DECISIONS.md) and [database specification](docs/DATABASE.md) are the project design baselines. The local foundation implements database isolation and an Identity custom-user initial migration, but the proposed business/domain database schemas in the database specification have not been implemented.
 
 ### Documentation index
 
@@ -15,9 +15,7 @@ The [SRS v1.0](docs/SRS.md), [architecture specification](docs/ARCHITECTURE.md),
 - [Project roadmap](docs/PROJECT_ROADMAP.md), [technical checklist](docs/PERSONAL_DEVELOPMENT_CHECKLIST.md), and [Asma's business checklist](docs/ASMA_WORK_CHECKLIST.md).
 - [Project chat workflow](docs/WORKFLOW.md) and [agent instructions](AGENTS.md).
 
-Missing artifacts: `docs/API.md`, supporting API documentation, OpenAPI contracts, event schemas and `AGENTS.md`. Their absence does not invalidate the approved high-level API choices; T01 must track the gaps before implementation.
-
-Known SRS drift outside this reconciliation's edit scope: the SRS describes frontend API type generation as recommended and the GitHub repository as private. The latest approved API baseline selects openapi-typescript, and the repository is now public.
+Outstanding deliverables: `docs/API.md`, supporting API documentation, OpenAPI specifications for the four services and gateway, versioned business-event and common envelope schemas, and API acceptance scenarios. Their absence does not invalidate the approved high-level API choices. See the [T01 gap register](docs/T01_GAP_REGISTER.md).
 
 - [Project overview](#project-overview)
 - [Property information](#property-information)
@@ -422,6 +420,8 @@ Historical tenancy agreements should be importable or recordable without requiri
 ### Physical and electronic signatures
 
 Physical signing and secure, expiring tenant upload links for scanned signed pages are MVP requirements. The landlord verifies the uploaded page and records their own signature. Preserve the generated agreement and signed pages, allow resubmissions and do not treat an upload alone as a fully executed agreement. Physical signing operates independently of Documenso.
+
+Tenant signing links are valid for seven days and support revocation and regeneration. Document uploads accept PDF, JPEG and PNG up to 20 MB, with server-side validation. Exact tenancy activation prerequisites remain unresolved.
 
 Electronic signing is selected for development and testing, with production use gated by legal and technical approval.
 
@@ -962,7 +962,7 @@ See the [architecture specification](docs/ARCHITECTURE.md) for service, data own
 
 Use a monorepo approach containing both frontend and backend code.
 
-The proposed monorepo contains `frontend/`, independent `services/identity/`, `services/tenancy/`, `services/finance/` and `services/notifications/`, technical interface schemas under `contracts/`, `infrastructure/` and `docs/`. Each service has its own configuration, dependencies, lockfile, migrations, tests, image and API documentation. See the [proposed structure](docs/ARCHITECTURE.md#repository-architecture). These application structures have not been created yet.
+The approved monorepo design contains `frontend/`, independent `services/identity/`, `services/tenancy/`, `services/finance/` and `services/notifications/`, technical interface schemas under `contracts/`, `infrastructure/` and `docs/`. The local uncommitted foundation has created the frontend and four service scaffolds, their independent configuration, dependencies, lockfiles, health tests and images, plus local infrastructure. Identity also has a custom-user initial migration; the other business/domain migrations, technical interface schemas and API documentation remain unimplemented. See the [proposed structure](docs/ARCHITECTURE.md#repository-architecture).
 
 The existing `.venv` directory is a local development environment and must not be committed to version control.
 
@@ -1381,23 +1381,23 @@ Do not silently resolve these issues through assumptions.
 
 ### Prerequisites
 
-Anticipated tools include PyCharm, Git, Python 3.13, uv, Node.js, npm, Docker and Docker Compose. PostgreSQL and document conversion dependencies will be specified during implementation. The current Python 3.12 environment will be replaced when initialisation is authorised.
+Development tools include PyCharm, Git, Python 3.13, uv, Node.js 24, npm, Docker and Docker Compose. The current local foundation runs PostgreSQL 17 through Compose. Document-conversion dependencies remain pending later implementation.
 
 ### Installation and local development
 
-Pending project scaffolding. No working installation commands are available yet. The local `.venv` is not to be committed.
+The uncommitted local scaffold has verified setup and Compose commands in the [local development guide](docs/DEVELOPMENT.md). It is a development foundation only and must use fictional or anonymised data. The local `.venv`, `.env` and `.secrets/` are not to be committed.
 
 ### Environment configuration
 
-Pending implementation. Document required variables and provide a safe example without credentials when configuration is implemented. Never commit secrets or real tenant data.
+The [local development guide](docs/DEVELOPMENT.md) documents the current non-secret configuration and safe local secret-file setup. Never commit secrets or real tenant data. Production configuration remains unimplemented.
 
 ### Running the application
 
-Pending implementation; no runnable application or services exist yet. Update this section with verified commands as the project develops.
+The local foundation can run the minimal React shell and four Django service liveness endpoints through Docker Compose; see the [local development guide](docs/DEVELOPMENT.md). Login, gateway behaviour and business/domain features are not implemented, and the local development routes are not application API contracts.
 
 ### Testing
 
-The planned tools and critical scenarios are described in the testing strategy above. Commands are pending implementation.
+The [local development guide](docs/DEVELOPMENT.md) lists the implemented foundation checks for service health, database isolation and persistence, local routing and secret-path safety. The broader business, security, integration and release tests in this README remain planned; CI is pending T04.
 
 ## Deployment
 

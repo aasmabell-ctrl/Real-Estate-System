@@ -1,6 +1,6 @@
 # DASSO database specification
 
-Version 1.0 design baseline. Business decisions marked approved are requirements; field layouts, exclusion implementation, and operational mechanisms are proposed designs subject to implementation validation. No physical databases or migrations have been created.
+Version 1.0 design baseline. Business decisions marked approved are requirements; field layouts, exclusion implementation, and operational mechanisms are proposed designs subject to implementation validation. The local uncommitted T03 foundation creates four isolated PostgreSQL 17 development databases with restricted service roles, and Identity has a custom-user initial migration that is not applied automatically. The foundation implementation snapshot was independently re-reviewed at the corrected combined T02/T03 69-path aggregate `4c1523aa21e774a05a5a51b5d840f12e2e4a663d8ce477bae182b7fcb9da96ff`, based on `c4500508d7b7b0228597949008469df86ffd27e6`. The proposed business/domain schemas, constraints and migrations described in this specification remain unimplemented. Nothing in this status note implies a commit, push, merge, deployment or owner acceptance; CI remains pending T04.
 
 ## Contents
 
@@ -238,7 +238,7 @@ Use anonymised or fictional examples throughout the documentation.
 
 ## Database acceptance tests
 
-The following planned database-level and application-level tests use fictional data. They have not been implemented.
+The following planned database-level and application-level tests use fictional data. The local foundation implements the isolation and persistence checks corresponding to items 37 and 40; the business/domain acceptance tests and other listed scenarios remain unimplemented. Passing the local foundation checks does not satisfy later CI, feature acceptance or release gates.
 
 1. Duplicate apartment reference rejection.
 2. Concurrent overlapping tenancy rejection.

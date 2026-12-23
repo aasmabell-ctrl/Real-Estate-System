@@ -1,0 +1,177 @@
+# Local development only. Caddy becomes the sole host-published entry point in T03.
+services:
+  postgres:
+    build: ./infrastructure/postgres
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: dasso_admin
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_admin_password
+    secrets:
+      - postgres_admin_password
+      - identity_db_password
+      - tenancy_db_password
+      - finance_db_password
+      - notifications_db_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dasso_admin -d postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+    networks:
+      - identity_db
+      - tenancy_db
+      - finance_db
+      - notifications_db
+
+  identity:
+    build: ./services/identity
+    environment:
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_NAME: dasso_identity
+      DB_USER: dasso_identity
+      DB_PASSWORD_FILE: /run/secrets/identity_db_password
+      DJANGO_SECRET_KEY_FILE: /run/secrets/identity_django_secret_key
+    secrets:
+      - identity_db_password
+      - identity_django_secret_key
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - identity_service
+      - identity_db
+
+  tenancy:
+    build: ./services/tenancy
+    environment:
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_NAME: dasso_tenancy
+      DB_USER: dasso_tenancy
+      DB_PASSWORD_FILE: /run/secrets/tenancy_db_password
+      DJANGO_SECRET_KEY_FILE: /run/secrets/tenancy_django_secret_key
+    secrets:
+      - tenancy_db_password
+      - tenancy_django_secret_key
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - tenancy_service
+      - tenancy_db
+
+  finance:
+    build: ./services/finance
+    environment:
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_NAME: dasso_finance
+      DB_USER: dasso_finance
+      DB_PASSWORD_FILE: /run/secrets/finance_db_password
+      DJANGO_SECRET_KEY_FILE: /run/secrets/finance_django_secret_key
+    secrets:
+      - finance_db_password
+      - finance_django_secret_key
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - finance_service
+      - finance_db
+
+  notifications:
+    build: ./services/notifications
+    environment:
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_NAME: dasso_notifications
+      DB_USER: dasso_notifications
+      DB_PASSWORD_FILE: /run/secrets/notifications_db_password
+      DJANGO_SECRET_KEY_FILE: /run/secrets/notifications_django_secret_key
+    secrets:
+      - notifications_db_password
+      - notifications_django_secret_key
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - notifications_service
+      - notifications_db
+
+  frontend:
+    build: ./frontend
+    networks:
+      - frontend_service
+
+  caddy:
+    image: caddy:2.10.2-alpine
+    ports:
+      - "127.0.0.1:${DASSO_HTTP_PORT:-8080}:8080"
+    volumes:
+      - ./infrastructure/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+    read_only: true
+    tmpfs:
+      - /config
+      - /data
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      - identity
+      - tenancy
+      - finance
+      - notifications
+      - frontend
+    networks:
+      - edge
+      - identity_service
+      - tenancy_service
+      - finance_service
+      - notifications_service
+      - frontend_service
+
+volumes:
+  postgres_data:
+
+secrets:
+  postgres_admin_password:
+    file: ./.secrets/postgres_admin_password
+  identity_db_password:
+    file: ./.secrets/identity_db_password
+  tenancy_db_password:
+    file: ./.secrets/tenancy_db_password
+  finance_db_password:
+    file: ./.secrets/finance_db_password
+  notifications_db_password:
+    file: ./.secrets/notifications_db_password
+  identity_django_secret_key:
+    file: ./.secrets/identity_django_secret_key
+  tenancy_django_secret_key:
+    file: ./.secrets/tenancy_django_secret_key
+  finance_django_secret_key:
+    file: ./.secrets/finance_django_secret_key
+  notifications_django_secret_key:
+    file: ./.secrets/notifications_django_secret_key
+
+networks:
+  edge:
+  identity_service:
+    internal: true
+  identity_db:
+    internal: true
+  tenancy_service:
+    internal: true
+  tenancy_db:
+    internal: true
+  finance_service:
+    internal: true
+  finance_db:
+    internal: true
+  notifications_service:
+    internal: true
+  notifications_db:
+    internal: true
+  frontend_service:
+    internal: true

@@ -484,11 +484,11 @@ Approved decisions below are planning baselines; no implementation is implied. S
 
 ## ADR-031 — Approved API baseline (consolidated)
 
-**Status:** Approved as supplied; original decision grouping and supporting contract artifacts unavailable.
+**Status:** Approved consolidated replacement, explicitly confirmed by the owner on 22 December 2026. Original grouping unavailable and no longer required.
 
 **Context:** The supplied reconciliation brief states there were 12 approved API decisions, but this repository contains no API specification or prior record identifying their exact boundaries. This consolidated record preserves the supplied decisions without inventing 12 historical ADRs.
 
-**Decision:** Use REST with public `/api/v1/` and internal `/internal/v1/` routes; session authentication, CSRF protection and Allauth Headless at the browser boundary; and signed scoped credentials internally. Design contract-first using OpenAPI 3.0.3, drf-spectacular and openapi-typescript. Standardize JSON errors and pagination (default 20, maximum 100). Apply idempotency to sensitive and financial operations, secure uploads and expiring tenant links, HTTP polling rather than WebSockets, transactional outbox and durable inbox with versioned events, and explicit lifecycle actions rather than unrestricted state modification.
+**Decision:** Use REST with public `/api/v1/` and internal `/internal/v1/` routes; session authentication, CSRF protection and Allauth Headless at the browser boundary; and signed scoped credentials internally. Design contract-first using OpenAPI 3.0.3, drf-spectacular, Swagger UI and openapi-typescript; Postman is optional. Standardize JSON errors and pagination (default 20, maximum 100). Apply idempotency to sensitive, financial and appropriate state-changing operations. Allow PDF, JPEG and PNG document uploads up to 20 MB; tenant signing links are valid for seven days and support revocation and regeneration. Use HTTP polling rather than WebSockets, transactional outbox and durable inbox with at-least-once versioned events, correlation and causation IDs and aggregate version tracking, and explicit lifecycle actions rather than unrestricted state modification.
 
 **Alternatives considered:** The original alternatives for the 12 decisions are unavailable; existing ADR-007, ADR-008, ADR-011 and ADR-012 remain applicable.
 
@@ -496,5 +496,5 @@ Approved decisions below are planning baselines; no implementation is implied. S
 
 **Consequences:** Contracts, generation pipelines, error schemas, pagination and retry behaviours need implementation and validation; no implemented functionality is implied.
 
-**Outstanding implementation details:** Recover the source and precise grouping of the original 12 decisions; create and approve the missing API specification, OpenAPI documents and event schemas. Specify token format, rotation, endpoint schemas and lifecycle details. Preserve ADR-001–030; this record refines rather than supersedes the compatible existing decisions.
+**Outstanding implementation details:** Create or recover the missing API specification, OpenAPI documents, event schemas and acceptance scenarios. Specify internal credential format, signing algorithm, expiry and rotation, endpoint schemas and lifecycle details. The owner confirmed that recovering the original 12-decision grouping is unnecessary. Preserve ADR-001–030; this record refines rather than supersedes the compatible existing decisions.
 

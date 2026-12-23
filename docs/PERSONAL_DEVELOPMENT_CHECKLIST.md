@@ -9,7 +9,7 @@
 
 - Start each day with section 3; follow the linked parent task and its subtasks in section 4. Tick only verified work. Record actual hours, evidence (commit, CI run, test report or restricted approval reference) and blockers.
 - Parent dates, hours, priorities, dependencies and deliverables are copied from the actual roadmap. Subtask hour splits and daily sequencing are proposed planning allocations, not independently validated estimates. Hours include tests and documentation; do not add the verification checklist hours again.
-- Repository reconciliation found README, SRS, architecture, ADR and database documentation; docs/API.md, supporting API docs, OpenAPI contracts, event schemas and AGENTS.md are missing. T01 must track these gaps and recover the precise grouping of the 12 prior API decisions. No application implementation is verified.
+- Repository reconciliation found README, SRS, architecture, ADR, database documentation and AGENTS.md. API specifications and event schemas remain missing deliverables. The owner approved ADR-031 as the consolidated API decision record; recovery of the earlier grouping is unnecessary. See the [T01 gap register](T01_GAP_REGISTER.md). No application implementation is verified.
 - Follow the four-service architecture, private databases, REST/outbox/inbox, approved stack and business rules in the roadmap. UI/UX starts at T11 and accompanies each frontend slice. No live Documenso, payment gateways, permanent tenant accounts or other excluded scope.
 - Work one technical task at a time. If a dependency slips, work on independent tests, mocks, documentation or security; record blocked behaviour and replan jointly. Never invent missing financial or contractual rules.
 - Keep evidence private; use fictional data until release gates pass. Do not put tenant PII, secrets, signed agreements or recovery codes in Git/issues.
@@ -353,14 +353,14 @@ All parent tasks are owned by the Technical Lead. All statuses are initially **N
 
 **Priority:** P0 | **Start:** 14 Dec 2026 | **Deadline:** 14 Dec 2026 | **Budget:** 3 h  
 **Dependencies:** None  
-**Status:** Not started | **Actual hours:** — | **Evidence:** —
+**Status:** In progress | **Actual hours:** — | **Evidence:** [T01 gap register](T01_GAP_REGISTER.md); independent review and owner acceptance pending.
 
 **Action checklist**
 
 - [ ] T01.01 — Inventory README, SRS, architecture, ADR, database, API, OpenAPI and event files. (0.75 h)
 - [ ] T01.02 — Compare each against approved roadmap and record missing or contradictory requirements. (0.75 h)
 - [ ] T01.03 — Record repository baseline and check for committed secrets or real tenant information. (0.75 h)
-- [ ] T01.04 — Create a prioritised gap register with owners and evidence links, including absent docs/API.md, API supporting documentation, OpenAPI contracts, event schemas and AGENTS.md, the unrecovered original 12-decision grouping, and SRS statements treating generated frontend types as merely recommended and the GitHub repository as private. (0.75 h)
+- [ ] T01.04 — Review the [prioritised gap register](T01_GAP_REGISTER.md), missing API deliverables and their owners, dependencies and evidence; obtain independent verification. ADR-031 is the approved consolidated record, and AGENTS.md exists. (0.75 h)
 
 **Deliverable and acceptance:** Versioned baseline and issue list; SRS, architecture, database and API contracts agree or gaps are tracked.
 

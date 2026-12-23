@@ -641,7 +641,7 @@ The database shall support:
 
 A tenant-uploaded signature page alone shall not automatically mark the contract fully executed.
 
-Store only hashed upload credentials where practical.
+Store only hashed upload credentials where practical. Tenant signing links are valid for seven days and must support revocation and regeneration. Document uploads accept PDF, JPEG and PNG up to 20 MB, subject to server-side validation.
 
 Tokens shall be limited to the relevant contract, participant and permitted operation.
 

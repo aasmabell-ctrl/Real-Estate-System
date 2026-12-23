@@ -1,0 +1,61 @@
+# T01 — Documentation reconciliation and gap register
+
+**Version:** 1.0, 22 December 2026
+
+**Status:** In progress; independent verification and owner acceptance pending.
+
+**Baseline:** Git commit `c4500508d7b7b0228597949008469df86ffd27e6` (`docs: add workflow and reconcile project guidance`); this register and reconciliation are uncommitted changes on top of that baseline.
+**Authority:** [roadmap](PROJECT_ROADMAP.md), [SRS](SRS.md), [architecture](ARCHITECTURE.md), [decisions](DECISIONS.md), [database design](DATABASE.md) and the owner's T01 confirmation of 22 December 2026. Dates below are the existing roadmap targets, not evidence of completion.
+
+## Reconciliation outcomes
+
+| Item | Evidence / status |
+|---|---|
+| Repository instructions | [AGENTS.md](../AGENTS.md) exists. Earlier missing-file references were stale. |
+| API decision history | [ADR-031](DECISIONS.md#adr-031--approved-api-baseline-consolidated) is the owner-approved consolidated replacement. Recovery of the original grouping of 12 is not required. Detailed API artifacts remain outstanding. |
+| API type generation | openapi-typescript is approved, not merely recommended. |
+| Repository visibility | GitHub metadata on 22 December 2026 identifies `aasmabell-ctrl/Real-Estate-System` as public. The application is intended for private use; no visibility change was made. |
+| Signing and uploads | Physical signing remains independent of Documenso; tenant signing links last seven days and can be revoked or regenerated; permitted uploads are PDF, JPEG and PNG up to 20 MB. An upload alone does not establish execution. |
+| Business rules | The owner reconfirmed tenancy, rent, communal charge, deposit, payment and renewal rules. Activation prerequisites remain open; no new legal interpretation or policy is inferred. |
+
+## Outstanding documentation deliverables
+
+These are missing artifacts, not unresolved architectural selections. Exact individual endpoint and event schemas require design and approval.
+
+| Priority | Deliverable | Owner / affected tasks | Needed by / impact |
+|---|---|---|---|
+| High | `docs/API.md` and supporting API documentation | Technical Lead; T01 tracks, T02 foundation, T04 contract validation, T05–T08 and domain implementation | Establish and approve relevant interface contracts before dependent API implementation and CI validation. Independent project scaffolding may be planned separately. |
+| High | OpenAPI 3.0.3 specifications for identity, tenancy, finance, notifications and gateway | Technical Lead; T04, T06, T09–T37 | Needed before contract-first endpoint implementation, type generation and contract checks for the affected interfaces. |
+| High | Versioned business-event schemas and standard event envelope | Technical Lead; T04, T07, T22, T30–T31, T35 | Needed before implementing and validating affected event integrations. |
+| High | API acceptance scenarios | Technical Lead with independent Testing; T04, T06, T37 | Needed for corresponding API verification; preserve existing SRS/UAT requirements. |
+
+## Decisions still open
+
+The following remain open; proposed implementations are not owner-approved decisions. “Defer” means only unrelated work may proceed, and does not waive the specified gate.
+
+| Decision | Affected service / requirements | Dependent roadmap tasks / existing target | Effect |
+|---|---|---|---|
+| Same-month turnover communal charges | Finance; SRS BR-004, FR-BILL-001 | T44 by 24 Dec; A12, T21–T23 | Blocks the affected turnover billing case; ordinary approved schedules may proceed. |
+| Month-end anniversaries on 29th–31st | Tenancy and Finance; BR-001, BR-003, FR-CON-001, FR-BILL-001 | T44 by 24 Dec; T13, T21–T23 | Blocks affected date calculations, not unrelated foundation work. |
+| Activation prerequisites: signing, verification and payments | Tenancy and Finance; FR-CON-001, FR-SIGN-001, FR-BILL-001 | T46 by 12 Jan; T13, T18–T20, T35 | Blocks activation behaviour; physical signing can be developed independently. |
+| Earned-income recognition and partial-month rounding | Finance; FR-FIN-001 and financial requirements | T51 by 1 Mar; T33–T34 | Blocks affected profitability calculations and reports; cash receipt tracking can be separate. |
+| Historical opening-balance reconciliation | Tenancy and Finance; FR-HIST-001, FR-FIN-001 | T46 by 12 Jan; T35–T36 and A21 by 13 Mar | Blocks affected import/production onboarding until reconciled; not basic scaffolding. |
+| Internal credential format, signing algorithm and expiry | Identity/Gateway and all services; FR-AUTH-001, NFR-001 | T45 by 31 Dec; T06–T07 and service integration | Blocks the affected internal authentication implementation, not isolated scaffolding. |
+| Credential and encryption key storage/rotation | Identity/Gateway and sensitive-data owners; NFR-001, FR-TEN-001 | T45 by 31 Dec; T10, T17, T39 | Blocks affected secure handling and real-data use; no production tenant data without approved controls. |
+| Saga ownership, coordination, compensation and recovery | Tenancy, Finance and Notifications; NFR-002 | T45 and T46; T07, T20, T22, T35 | Blocks affected distributed workflows; isolated local transactions can be designed separately. |
+| Communal reminder schedule | Finance and Notifications; FR-NOT-001, BR-004 | A17/T50 by 24 Feb; T30–T32 | Keep unapproved communal reminders disabled; rent reminders remain governed by the approved schedule. |
+| Retention periods and lawful deletion | All services, especially Tenancy and Finance; NFR-008, FR-TEN-001 | T38/T52 and A23 by 18 Mar; T10, T35, T39–T42 | Blocks final retention/deletion policy and production data handling; archival alone is not proof of compliance. |
+
+Other previously documented open items, including VPS/domain, backup and restoration policy, legal contract wording, Documenso licensing and Cameroonian compliance, remain in the [roadmap decision register](PROJECT_ROADMAP.md#81-decision-register--do-not-silently-invent-business-rules). Do not close them based on this confirmation.
+
+## Validation and limitations
+
+- Baseline working tree was clean; the listed baseline is a local commit, not a new commit of this reconciliation.
+- GitHub connector metadata confirmed current repository ownership and public visibility; it does not prove the status of unpushed work or grant deployment authority.
+- Tracked file inventory and documentation comparisons were performed. No service code, API contracts or event schemas were found in the working tree.
+- A pattern search across the three locally available commit snapshots found no matches for selected private-key, GitHub token, OpenAI-style token and AWS access-key formats. This is **not** a comprehensive secret scan; unrecognized credentials, binary content, inaccessible refs or history, and contextual personal information may be missed. The tracked Markdown email-pattern matches inspected in the baseline were fictional `example.com` examples. The public documentation includes property and financial planning information; this is not a complete privacy or legal assessment.
+- An automated relative-link and heading-anchor check examined 18 Markdown files and reported no candidate broken links. It excludes fenced code and external URLs and is not a full Markdown-rendering test. Targeted searches checked the formerly stale decisions and upload/link rules. No application, database, API or deployment tests are implied.
+
+## T01 and T02 gates
+
+T01 remains in progress until this uncommitted reconciliation and gap record receive the project's required independent verification and owner acceptance. Do not treat this document or a clean local diff as proof of those gates. T02 depends on T01; Roadmap Organisation must prepare a concise T02 brief and the owner must explicitly approve implementation. Missing endpoint and event contracts block their affected work, while confirmed business rules and unrelated foundation design need not be reopened.
