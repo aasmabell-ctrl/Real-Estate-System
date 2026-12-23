@@ -2,7 +2,7 @@
 
 ## Project status
 
-Requirements gathering and implementation are in progress. DASSO is intended as a private application for Résidence DASSO in Bali, Douala, Cameroon; its GitHub repository is public. One developer leads implementation with Asma responsible for business and data analysis. The local, uncommitted working tree based on `c4500508d7b7b0228597949008469df86ffd27e6` contains the T02/T03 development foundation: four Django service scaffolds, a minimal React shell, PostgreSQL 17 with four isolated local databases, and Caddy development routing. Testing independently passed the corrected T03 implementation, database, security and integration re-review for the 69-path aggregate `4c1523aa21e774a05a5a51b5d840f12e2e4a663d8ce477bae182b7fcb9da96ff`. This foundation is not a business application: login and domain functionality remain unimplemented, CI is pending T04, and the reviewed changes have not been committed, pushed, merged or deployed. Independent review does not constitute owner acceptance. See the [central roadmap status record](docs/PROJECT_ROADMAP.md#feature-status-and-evidence-record) for the separately tracked approval, implementation, review, Git, acceptance and deployment states.
+Requirements gathering and implementation are in progress. DASSO is intended as a private application for Résidence DASSO in Bali, Douala, Cameroon; its GitHub repository is public. One developer leads implementation with Asma responsible for business and data analysis. [Commit `917b518`](https://github.com/aasmabell-ctrl/Real-Estate-System/commit/917b518a0d65bac2800499da2923e27c3d1d0cd7), published on `origin/main`, contains the T01 reconciliation and T02/T03 development foundation: four Django service scaffolds, a minimal React shell, PostgreSQL 17 with four isolated local databases, and Caddy development routing. Before the commit, Testing independently passed the corrected T03 implementation, database, security and integration re-review for the 69-path aggregate `4c1523aa21e774a05a5a51b5d840f12e2e4a663d8ce477bae182b7fcb9da96ff`, based on `c4500508d7b7b0228597949008469df86ffd27e6`. This foundation is not a business application: login and domain functionality remain unimplemented, CI is pending T04, no PR or merge is recorded for this direct `main` push, and nothing has been deployed. Commit and push do not constitute owner acceptance. See the [central roadmap status record](docs/PROJECT_ROADMAP.md#feature-status-and-evidence-record) for the separately tracked approval, implementation, review, Git, acceptance and deployment states.
 
 ## Table of contents
 
@@ -962,7 +962,7 @@ See the [architecture specification](docs/ARCHITECTURE.md) for service, data own
 
 Use a monorepo approach containing both frontend and backend code.
 
-The approved monorepo design contains `frontend/`, independent `services/identity/`, `services/tenancy/`, `services/finance/` and `services/notifications/`, technical interface schemas under `contracts/`, `infrastructure/` and `docs/`. The local uncommitted foundation has created the frontend and four service scaffolds, their independent configuration, dependencies, lockfiles, health tests and images, plus local infrastructure. Identity also has a custom-user initial migration; the other business/domain migrations, technical interface schemas and API documentation remain unimplemented. See the [proposed structure](docs/ARCHITECTURE.md#repository-architecture).
+The approved monorepo design contains `frontend/`, independent `services/identity/`, `services/tenancy/`, `services/finance/` and `services/notifications/`, technical interface schemas under `contracts/`, `infrastructure/` and `docs/`. The published foundation has created the frontend and four service scaffolds, their independent configuration, dependencies, lockfiles, health tests and images, plus local infrastructure. Identity also has a custom-user initial migration; the other business/domain migrations, technical interface schemas and API documentation remain unimplemented. See the [proposed structure](docs/ARCHITECTURE.md#repository-architecture).
 
 The existing `.venv` directory is a local development environment and must not be committed to version control.
 
@@ -1385,7 +1385,7 @@ Development tools include PyCharm, Git, Python 3.13, uv, Node.js 24, npm, Docker
 
 ### Installation and local development
 
-The uncommitted local scaffold has verified setup and Compose commands in the [local development guide](docs/DEVELOPMENT.md). It is a development foundation only and must use fictional or anonymised data. The local `.venv`, `.env` and `.secrets/` are not to be committed.
+The scaffold published in `917b518` has verified setup and Compose commands in the [local development guide](docs/DEVELOPMENT.md). It is a development foundation only and must use fictional or anonymised data. The local `.venv`, `.env` and `.secrets/` are not to be committed.
 
 ### Environment configuration
 

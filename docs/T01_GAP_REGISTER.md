@@ -4,7 +4,7 @@
 
 **Status:** In progress; independent verification and owner acceptance pending.
 
-**Baseline:** Git commit `c4500508d7b7b0228597949008469df86ffd27e6` (`docs: add workflow and reconcile project guidance`); this register and reconciliation are uncommitted changes on top of that baseline.
+**Baseline:** Git commit `c4500508d7b7b0228597949008469df86ffd27e6` (`docs: add workflow and reconcile project guidance`). This register and reconciliation were prepared on top of that baseline and are now published on `origin/main` in [commit `917b518`](https://github.com/aasmabell-ctrl/Real-Estate-System/commit/917b518a0d65bac2800499da2923e27c3d1d0cd7).
 **Authority:** [roadmap](PROJECT_ROADMAP.md), [SRS](SRS.md), [architecture](ARCHITECTURE.md), [decisions](DECISIONS.md), [database design](DATABASE.md) and the owner's T01 confirmation of 22 December 2026. Dates below are the existing roadmap targets, not evidence of completion.
 
 ## Reconciliation outcomes
@@ -50,12 +50,12 @@ Other previously documented open items, including VPS/domain, backup and restora
 
 ## Validation and limitations
 
-- Baseline working tree was clean; the listed baseline is a local commit, not a new commit of this reconciliation.
-- GitHub connector metadata confirmed current repository ownership and public visibility; it does not prove the status of unpushed work or grant deployment authority.
-- Tracked file inventory and documentation comparisons were performed. No service code, API contracts or event schemas were found in the working tree.
+- The original baseline working tree was clean; the listed baseline predates the reconciliation and foundation commit.
+- GitHub connector metadata confirmed repository ownership and public visibility. The later Git event verification confirmed `917b518` on both local `main` and `origin/main`; publication does not grant deployment authority.
+- At the original T01 baseline, tracked-file inventory and documentation comparisons found no service code, API contracts or event schemas. Commit `917b518` subsequently added the T02/T03 service foundation; API contracts and event schemas remain outstanding.
 - A pattern search across the three locally available commit snapshots found no matches for selected private-key, GitHub token, OpenAI-style token and AWS access-key formats. This is **not** a comprehensive secret scan; unrecognized credentials, binary content, inaccessible refs or history, and contextual personal information may be missed. The tracked Markdown email-pattern matches inspected in the baseline were fictional `example.com` examples. The public documentation includes property and financial planning information; this is not a complete privacy or legal assessment.
 - An automated relative-link and heading-anchor check examined 18 Markdown files and reported no candidate broken links. It excludes fenced code and external URLs and is not a full Markdown-rendering test. Targeted searches checked the formerly stale decisions and upload/link rules. No application, database, API or deployment tests are implied.
 
 ## T01 and T02 gates
 
-T01 remains in progress until this uncommitted reconciliation and gap record receive the project's required independent verification and owner acceptance. Do not treat this document or a clean local diff as proof of those gates. T02 depends on T01; Roadmap Organisation must prepare a concise T02 brief and the owner must explicitly approve implementation. Missing endpoint and event contracts block their affected work, while confirmed business rules and unrelated foundation design need not be reopened.
+T01 remains in progress until this reconciliation and gap record receive the project's required independent verification and owner acceptance. Commit and push are recorded separately and do not prove those gates. T02 was separately authorised and its foundation is included in `917b518`; missing endpoint and event contracts still block their affected work, while confirmed business rules and unrelated foundation design need not be reopened.
