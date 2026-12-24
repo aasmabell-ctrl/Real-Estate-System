@@ -47,3 +47,39 @@ The isolation check confirms each service's database and restricted role, then a
 For each backend, change into `services/identity`, `services/tenancy`, `services/finance` or `services/notifications`, then run `uv sync --locked`, followed by `uv run --locked python manage.py runserver 127.0.0.1:8000` (choose distinct ports to run multiple services). Run `uv run --locked python manage.py test` from the service directory to check it. Without the Compose database environment variables, service-local commands retain the dummy backend so liveness tests do not require shared credentials. Use Compose for PostgreSQL integration checks. Identity defines a custom user model and its initial migration; no application migrations are automatically applied and authentication remains future work.
 
 In `frontend`, run `npm ci`, then `npm run dev`; use `npm run build` to check the frontend build. Outside Compose, local development settings generate a temporary secret when `DJANGO_SECRET_KEY` is absent. Sessions and production configuration are not implemented; do not use these settings in production.
+
+## T04 quality checks
+
+Each backend lockfile includes its service-local development tools. From a service directory, run:
+
+```shell
+uv sync --locked --all-groups
+uv run --locked ruff check .
+uv run --locked ruff format --check .
+uv run --locked pytest
+```
+
+From `frontend`, run:
+
+```shell
+npm ci
+npm run lint
+npm run format:check
+npm run test:run
+npm run build
+npm run test:e2e
+npm audit --audit-level=high
+```
+
+The Playwright command starts the built preview server and runs the browser smoke test. Install its Chromium runtime first with `npx playwright install --with-deps chromium` on a fresh machine.
+
+The repository-level focused script checks and contract gate are:
+
+```shell
+python3 -m unittest discover -s scripts/tests -p 'test_*.py' -v
+python3 scripts/validate_contracts.py
+```
+
+The contract command currently fails by design because T01 records that `docs/API.md`, the OpenAPI documents and the versioned event schemas are not yet approved or present. Do not add placeholder contracts to make it pass. The presence gate requires the five approved OpenAPI 3.0.3 specifications (`identity.yaml`, `tenancy.yaml`, `finance.yaml`, `notifications.yaml` and `gateway.yaml`) and the architecture's eleven unique initial event identities plus `EventEnvelope`. The JSON Schema `title` is the canonical event identity used by this inventory check; every event schema must also identify itself with `$schema` and a versioned `$id` and declare an object type. Once those sources exist, CI also runs an OpenAPI validator and JSON Schema metaschema validation against the real files.
+
+`.github/workflows/ci.yml` defines the four backend matrices, repository helper tests, frontend checks, browser smoke test, dependency audits, secret scanning and contract checks. Its disposable Compose job generates fictional secrets, builds and starts the stack, verifies database isolation and restart persistence plus exact routing and unpublished ports, and always removes its containers and database volume. External actions are pinned to reviewed immutable revisions and standalone audit/contract tools use explicit versions. A local workflow definition is not evidence of a green GitHub Actions run. Publishing a run requires separately authorised Git operations; until then the universal CI-green acceptance gate remains pending.

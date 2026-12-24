@@ -1,4 +1,5 @@
 """Development-only settings for the identity service."""
+
 import os
 from pathlib import Path
 
@@ -20,7 +21,10 @@ INSTALLED_APPS = [
     "django.contrib.contenttypes",
     "rest_framework",
 ]
-MIDDLEWARE = ["django.middleware.security.SecurityMiddleware", "django.middleware.common.CommonMiddleware"]
+MIDDLEWARE = [
+    "django.middleware.security.SecurityMiddleware",
+    "django.middleware.common.CommonMiddleware",
+]
 ROOT_URLCONF = "config.urls"
 WSGI_APPLICATION = "config.wsgi.application"
 if os.environ.get("DB_HOST"):

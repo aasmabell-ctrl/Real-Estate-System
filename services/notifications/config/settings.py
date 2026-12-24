@@ -1,9 +1,9 @@
 """Development-only settings for the notifications service."""
+
 import os
 from pathlib import Path
 
 from django.core.management.utils import get_random_secret_key
-
 
 
 def read_secret(name, fallback=""):
@@ -21,7 +21,10 @@ INSTALLED_APPS = [
     "django.contrib.contenttypes",
     "rest_framework",
 ]
-MIDDLEWARE = ["django.middleware.security.SecurityMiddleware", "django.middleware.common.CommonMiddleware"]
+MIDDLEWARE = [
+    "django.middleware.security.SecurityMiddleware",
+    "django.middleware.common.CommonMiddleware",
+]
 ROOT_URLCONF = "config.urls"
 WSGI_APPLICATION = "config.wsgi.application"
 if os.environ.get("DB_HOST"):
