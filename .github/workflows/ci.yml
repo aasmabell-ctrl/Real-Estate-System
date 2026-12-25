@@ -96,7 +96,11 @@ jobs:
         with:
           python-version: '3.13'
       - name: Create fictional CI secrets
-        run: python scripts/setup_dev_secrets.py
+        run: |
+          python scripts/setup_dev_secrets.py
+          # Native Linux bind mounts preserve file modes. The initializer reads
+          # these four files as postgres. The runner's parent directory stays 0700.
+          chmod 0644 .secrets/{identity,tenancy,finance,notifications}_db_password
       - name: Build and start the isolated stack
         run: docker compose up --build --detach --wait --wait-timeout 180
       - name: Verify database ownership and isolation
