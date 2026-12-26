@@ -1,0 +1,132 @@
+openapi: "3.0.3"
+info:
+  title: "DASSO tenancy read interfaces"
+  version: "1.0.0-draft"
+  description: "Proposed contract. Access is restricted to the authenticated landlord or a scoped internal caller. See docs/API.md."
+servers: [{"url":"/internal/v1"}]
+security: [{"Internal":[]}]
+paths:
+  /tenants/{tenantId}:
+    get:
+      operationId: "getTenancyView"
+      summary: "Tenant reference and preferred language"
+      responses:
+        '200':
+          description: "Read succeeded"
+          headers:
+            Cache-Control:
+              schema: {type: string, enum: ["private, no-store"]}
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TenancyView"
+        '400':
+          description: "Invalid identifier"
+          headers:
+            Cache-Control:
+              schema: {type: string, enum: ["private, no-store"]}
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Error"
+                  - type: object
+                    properties:
+                      code: {type: string, enum: [INVALID_IDENTIFIER]}
+        '429':
+          description: "Rate limit exceeded"
+          headers:
+            Cache-Control:
+              schema: {type: string, enum: ["private, no-store"]}
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Error"
+                  - type: object
+                    properties:
+                      code: {type: string, enum: [RATE_LIMITED]}
+        '401':
+          description: "Authentication required"
+          headers:
+            Cache-Control:
+              schema: {type: string, enum: ["private, no-store"]}
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Error"
+                  - type: object
+                    properties:
+                      code: {type: string, enum: [AUTHENTICATION_REQUIRED]}
+        '403':
+          description: "Insufficient permission"
+          headers:
+            Cache-Control:
+              schema: {type: string, enum: ["private, no-store"]}
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Error"
+                  - type: object
+                    properties:
+                      code: {type: string, enum: [ACCESS_DENIED]}
+        '404':
+          description: "Resource unavailable"
+          headers:
+            Cache-Control:
+              schema: {type: string, enum: ["private, no-store"]}
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Error"
+                  - type: object
+                    properties:
+                      code: {type: string, enum: [RESOURCE_UNAVAILABLE]}
+        '503':
+          description: "Service unavailable"
+          headers:
+            Cache-Control:
+              schema: {type: string, enum: ["private, no-store"]}
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Error"
+                  - type: object
+                    properties:
+                      code: {type: string, enum: [SERVICE_UNAVAILABLE]}
+      parameters: [{"name":"tenantId","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+components:
+  securitySchemes:
+    Internal:
+      type: "http"
+      scheme: "bearer"
+      description: "Proposed transport for a signed, scoped credential. Format and lifetime pending T45."
+  schemas:
+    Error:
+      type: "object"
+      required: ["code","message","correlationId"]
+      properties:
+        code:
+          type: "string"
+          enum: ["INVALID_IDENTIFIER","AUTHENTICATION_REQUIRED","ACCESS_DENIED","RESOURCE_UNAVAILABLE","RATE_LIMITED","SERVICE_UNAVAILABLE"]
+        message:
+          type: "string"
+        correlationId:
+          type: "string"
+          format: "uuid"
+      additionalProperties: false
+    TenancyView:
+      type: "object"
+      required: ["tenantId","preferredLanguage"]
+      properties:
+        tenantId:
+          type: "string"
+          format: "uuid"
+        preferredLanguage:
+          type: "string"
+          enum: ["fr","en"]
+      additionalProperties: false

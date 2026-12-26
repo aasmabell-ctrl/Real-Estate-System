@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dasso.invalid/events/v1/PaymentConfirmed.json",
+  "title": "PaymentConfirmed",
+  "description": "Finance confirms a payment. Notifications informs the tenant and the sole landlord. This event does not establish full settlement.",
+  "type": "object",
+  "required": [
+    "eventType",
+    "sourceService",
+    "payload"
+  ],
+  "properties": {
+    "eventType": {
+      "const": "PaymentConfirmed"
+    },
+    "sourceService": {
+      "const": "finance"
+    },
+    "payload": {
+      "type": "object",
+      "required": [
+        "paymentId",
+        "tenancyId"
+      ],
+      "properties": {
+        "paymentId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "tenancyId": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "additionalProperties": false,
+      "description": "PaymentConfirmed entity references."
+    }
+  }
+}

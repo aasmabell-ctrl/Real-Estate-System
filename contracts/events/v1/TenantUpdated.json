@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dasso.invalid/events/v1/TenantUpdated.json",
+  "title": "TenantUpdated",
+  "type": "object",
+  "required": [
+    "eventType",
+    "sourceService",
+    "payload"
+  ],
+  "properties": {
+    "eventType": {
+      "const": "TenantUpdated"
+    },
+    "sourceService": {
+      "const": "tenancy"
+    },
+    "payload": {
+      "type": "object",
+      "required": [
+        "tenantId"
+      ],
+      "properties": {
+        "tenantId": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "additionalProperties": false,
+      "description": "TenantUpdated entity references."
+    }
+  }
+}

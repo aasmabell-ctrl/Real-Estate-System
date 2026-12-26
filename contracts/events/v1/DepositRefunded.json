@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dasso.invalid/events/v1/DepositRefunded.json",
+  "title": "DepositRefunded",
+  "type": "object",
+  "required": [
+    "eventType",
+    "sourceService",
+    "payload"
+  ],
+  "properties": {
+    "eventType": {
+      "const": "DepositRefunded"
+    },
+    "sourceService": {
+      "const": "finance"
+    },
+    "payload": {
+      "type": "object",
+      "required": [
+        "depositTransactionId",
+        "tenantId"
+      ],
+      "properties": {
+        "depositTransactionId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "tenantId": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "additionalProperties": false,
+      "description": "DepositRefunded entity references."
+    }
+  }
+}

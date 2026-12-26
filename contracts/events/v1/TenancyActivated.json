@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dasso.invalid/events/v1/TenancyActivated.json",
+  "title": "TenancyActivated",
+  "description": "Tenancy emits this event after verified signing and archiving and direct confirmation from Finance that initial rent and the security deposit are fully allocated.",
+  "type": "object",
+  "required": [
+    "eventType",
+    "sourceService",
+    "payload"
+  ],
+  "properties": {
+    "eventType": {
+      "const": "TenancyActivated"
+    },
+    "sourceService": {
+      "const": "tenancy"
+    },
+    "payload": {
+      "type": "object",
+      "required": [
+        "tenancyId",
+        "contractVersionId",
+        "effectiveDate"
+      ],
+      "properties": {
+        "tenancyId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "contractVersionId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "effectiveDate": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "additionalProperties": false,
+      "description": "TenancyActivated entity references."
+    }
+  }
+}

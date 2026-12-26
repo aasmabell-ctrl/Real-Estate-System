@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dasso.invalid/events/v1/TenancyTerminated.json",
+  "title": "TenancyTerminated",
+  "type": "object",
+  "required": [
+    "eventType",
+    "sourceService",
+    "payload"
+  ],
+  "properties": {
+    "eventType": {
+      "const": "TenancyTerminated"
+    },
+    "sourceService": {
+      "const": "tenancy"
+    },
+    "payload": {
+      "type": "object",
+      "required": [
+        "tenancyId",
+        "effectiveDate"
+      ],
+      "properties": {
+        "tenancyId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "effectiveDate": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "additionalProperties": false,
+      "description": "TenancyTerminated entity references."
+    }
+  }
+}

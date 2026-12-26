@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dasso.invalid/events/v1/PaymentReminderRequested.json",
+  "title": "PaymentReminderRequested",
+  "type": "object",
+  "required": [
+    "eventType",
+    "sourceService",
+    "payload"
+  ],
+  "properties": {
+    "eventType": {
+      "const": "PaymentReminderRequested"
+    },
+    "sourceService": {
+      "const": "finance"
+    },
+    "payload": {
+      "type": "object",
+      "required": [
+        "obligationId",
+        "tenantId"
+      ],
+      "properties": {
+        "obligationId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "tenantId": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "additionalProperties": false,
+      "description": "PaymentReminderRequested entity references."
+    }
+  }
+}

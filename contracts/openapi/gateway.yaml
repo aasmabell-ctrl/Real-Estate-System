@@ -1,0 +1,419 @@
+openapi: "3.0.3"
+info:
+  title: "DASSO gateway read interfaces"
+  version: "1.0.0-draft"
+  description: "Proposed contract. Access is restricted to the authenticated landlord or a scoped internal caller. See docs/API.md."
+servers: [{"url":"/api/v1"}]
+security: [{"Session":[]}]
+paths:
+  /session:
+    get:
+      operationId: "getIdentityView"
+      summary: "Current authenticated landlord and language"
+      responses:
+        '200':
+          description: "Read succeeded"
+          headers:
+            Cache-Control:
+              schema: {type: string, enum: ["private, no-store"]}
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IdentityView"
+        '429':
+          description: "Rate limit exceeded"
+          headers:
+            Cache-Control:
+              schema: {type: string, enum: ["private, no-store"]}
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Error"
+                  - type: object
+                    properties:
+                      code: {type: string, enum: [RATE_LIMITED]}
+        '401':
+          description: "Authentication required"
+          headers:
+            Cache-Control:
+              schema: {type: string, enum: ["private, no-store"]}
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Error"
+                  - type: object
+                    properties:
+                      code: {type: string, enum: [AUTHENTICATION_REQUIRED]}
+        '403':
+          description: "Insufficient permission"
+          headers:
+            Cache-Control:
+              schema: {type: string, enum: ["private, no-store"]}
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Error"
+                  - type: object
+                    properties:
+                      code: {type: string, enum: [ACCESS_DENIED]}
+        '503':
+          description: "Service unavailable"
+          headers:
+            Cache-Control:
+              schema: {type: string, enum: ["private, no-store"]}
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Error"
+                  - type: object
+                    properties:
+                      code: {type: string, enum: [SERVICE_UNAVAILABLE]}
+  /tenants/{tenantId}:
+    get:
+      operationId: "getTenancyView"
+      summary: "Tenant reference and preferred language"
+      responses:
+        '200':
+          description: "Read succeeded"
+          headers:
+            Cache-Control:
+              schema: {type: string, enum: ["private, no-store"]}
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TenancyView"
+        '400':
+          description: "Invalid identifier"
+          headers:
+            Cache-Control:
+              schema: {type: string, enum: ["private, no-store"]}
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Error"
+                  - type: object
+                    properties:
+                      code: {type: string, enum: [INVALID_IDENTIFIER]}
+        '429':
+          description: "Rate limit exceeded"
+          headers:
+            Cache-Control:
+              schema: {type: string, enum: ["private, no-store"]}
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Error"
+                  - type: object
+                    properties:
+                      code: {type: string, enum: [RATE_LIMITED]}
+        '401':
+          description: "Authentication required"
+          headers:
+            Cache-Control:
+              schema: {type: string, enum: ["private, no-store"]}
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Error"
+                  - type: object
+                    properties:
+                      code: {type: string, enum: [AUTHENTICATION_REQUIRED]}
+        '403':
+          description: "Insufficient permission"
+          headers:
+            Cache-Control:
+              schema: {type: string, enum: ["private, no-store"]}
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Error"
+                  - type: object
+                    properties:
+                      code: {type: string, enum: [ACCESS_DENIED]}
+        '404':
+          description: "Resource unavailable"
+          headers:
+            Cache-Control:
+              schema: {type: string, enum: ["private, no-store"]}
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Error"
+                  - type: object
+                    properties:
+                      code: {type: string, enum: [RESOURCE_UNAVAILABLE]}
+        '503':
+          description: "Service unavailable"
+          headers:
+            Cache-Control:
+              schema: {type: string, enum: ["private, no-store"]}
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Error"
+                  - type: object
+                    properties:
+                      code: {type: string, enum: [SERVICE_UNAVAILABLE]}
+      parameters: [{"name":"tenantId","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+  /obligations/{obligationId}:
+    get:
+      operationId: "getFinanceView"
+      summary: "Outstanding obligation balance in whole FCFA"
+      responses:
+        '200':
+          description: "Read succeeded"
+          headers:
+            Cache-Control:
+              schema: {type: string, enum: ["private, no-store"]}
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FinanceView"
+        '400':
+          description: "Invalid identifier"
+          headers:
+            Cache-Control:
+              schema: {type: string, enum: ["private, no-store"]}
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Error"
+                  - type: object
+                    properties:
+                      code: {type: string, enum: [INVALID_IDENTIFIER]}
+        '429':
+          description: "Rate limit exceeded"
+          headers:
+            Cache-Control:
+              schema: {type: string, enum: ["private, no-store"]}
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Error"
+                  - type: object
+                    properties:
+                      code: {type: string, enum: [RATE_LIMITED]}
+        '401':
+          description: "Authentication required"
+          headers:
+            Cache-Control:
+              schema: {type: string, enum: ["private, no-store"]}
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Error"
+                  - type: object
+                    properties:
+                      code: {type: string, enum: [AUTHENTICATION_REQUIRED]}
+        '403':
+          description: "Insufficient permission"
+          headers:
+            Cache-Control:
+              schema: {type: string, enum: ["private, no-store"]}
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Error"
+                  - type: object
+                    properties:
+                      code: {type: string, enum: [ACCESS_DENIED]}
+        '404':
+          description: "Resource unavailable"
+          headers:
+            Cache-Control:
+              schema: {type: string, enum: ["private, no-store"]}
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Error"
+                  - type: object
+                    properties:
+                      code: {type: string, enum: [RESOURCE_UNAVAILABLE]}
+        '503':
+          description: "Service unavailable"
+          headers:
+            Cache-Control:
+              schema: {type: string, enum: ["private, no-store"]}
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Error"
+                  - type: object
+                    properties:
+                      code: {type: string, enum: [SERVICE_UNAVAILABLE]}
+      parameters: [{"name":"obligationId","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+  /notifications/{notificationId}:
+    get:
+      operationId: "getNotificationsView"
+      summary: "Notification delivery status"
+      responses:
+        '200':
+          description: "Read succeeded"
+          headers:
+            Cache-Control:
+              schema: {type: string, enum: ["private, no-store"]}
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotificationsView"
+        '400':
+          description: "Invalid identifier"
+          headers:
+            Cache-Control:
+              schema: {type: string, enum: ["private, no-store"]}
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Error"
+                  - type: object
+                    properties:
+                      code: {type: string, enum: [INVALID_IDENTIFIER]}
+        '429':
+          description: "Rate limit exceeded"
+          headers:
+            Cache-Control:
+              schema: {type: string, enum: ["private, no-store"]}
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Error"
+                  - type: object
+                    properties:
+                      code: {type: string, enum: [RATE_LIMITED]}
+        '401':
+          description: "Authentication required"
+          headers:
+            Cache-Control:
+              schema: {type: string, enum: ["private, no-store"]}
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Error"
+                  - type: object
+                    properties:
+                      code: {type: string, enum: [AUTHENTICATION_REQUIRED]}
+        '403':
+          description: "Insufficient permission"
+          headers:
+            Cache-Control:
+              schema: {type: string, enum: ["private, no-store"]}
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Error"
+                  - type: object
+                    properties:
+                      code: {type: string, enum: [ACCESS_DENIED]}
+        '404':
+          description: "Resource unavailable"
+          headers:
+            Cache-Control:
+              schema: {type: string, enum: ["private, no-store"]}
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Error"
+                  - type: object
+                    properties:
+                      code: {type: string, enum: [RESOURCE_UNAVAILABLE]}
+        '503':
+          description: "Service unavailable"
+          headers:
+            Cache-Control:
+              schema: {type: string, enum: ["private, no-store"]}
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Error"
+                  - type: object
+                    properties:
+                      code: {type: string, enum: [SERVICE_UNAVAILABLE]}
+      parameters: [{"name":"notificationId","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+components:
+  securitySchemes:
+    Session:
+      type: "apiKey"
+      in: "cookie"
+      name: "sessionid"
+      description: "Proposed session cookie name. Confirm with T05."
+  schemas:
+    Error:
+      type: "object"
+      required: ["code","message","correlationId"]
+      properties:
+        code:
+          type: "string"
+          enum: ["INVALID_IDENTIFIER","AUTHENTICATION_REQUIRED","ACCESS_DENIED","RESOURCE_UNAVAILABLE","RATE_LIMITED","SERVICE_UNAVAILABLE"]
+        message:
+          type: "string"
+        correlationId:
+          type: "string"
+          format: "uuid"
+      additionalProperties: false
+    IdentityView:
+      type: "object"
+      required: ["userId","preferredLanguage"]
+      properties:
+        userId:
+          type: "string"
+          format: "uuid"
+        preferredLanguage:
+          type: "string"
+          enum: ["fr","en"]
+      additionalProperties: false
+    TenancyView:
+      type: "object"
+      required: ["tenantId","preferredLanguage"]
+      properties:
+        tenantId:
+          type: "string"
+          format: "uuid"
+        preferredLanguage:
+          type: "string"
+          enum: ["fr","en"]
+      additionalProperties: false
+    FinanceView:
+      type: "object"
+      required: ["obligationId","outstandingFcfa"]
+      properties:
+        obligationId:
+          type: "string"
+          format: "uuid"
+        outstandingFcfa:
+          type: "integer"
+          format: "int64"
+          minimum: 0
+      additionalProperties: false
+    NotificationsView:
+      type: "object"
+      required: ["notificationId","status"]
+      properties:
+        notificationId:
+          type: "string"
+          format: "uuid"
+        status:
+          type: "string"
+          enum: ["PENDING","SCHEDULED","PROCESSING","SENT","DELIVERED","FAILED","RETRY_PENDING","BOUNCED","CANCELLED"]
+      additionalProperties: false

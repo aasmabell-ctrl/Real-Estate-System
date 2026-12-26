@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dasso.invalid/events/v1/ReceiptGenerated.json",
+  "title": "ReceiptGenerated",
+  "type": "object",
+  "required": [
+    "eventType",
+    "sourceService",
+    "payload"
+  ],
+  "properties": {
+    "eventType": {
+      "const": "ReceiptGenerated"
+    },
+    "sourceService": {
+      "const": "finance"
+    },
+    "payload": {
+      "type": "object",
+      "required": [
+        "receiptId",
+        "paymentId",
+        "tenantId"
+      ],
+      "properties": {
+        "receiptId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "paymentId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "tenantId": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "additionalProperties": false,
+      "description": "ReceiptGenerated entity references."
+    }
+  }
+}

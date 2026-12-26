@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dasso.invalid/events/v1/ContractApproved.json",
+  "title": "ContractApproved",
+  "type": "object",
+  "required": [
+    "eventType",
+    "sourceService",
+    "payload"
+  ],
+  "properties": {
+    "eventType": {
+      "const": "ContractApproved"
+    },
+    "sourceService": {
+      "const": "tenancy"
+    },
+    "payload": {
+      "type": "object",
+      "required": [
+        "tenancyId",
+        "contractVersionId"
+      ],
+      "properties": {
+        "tenancyId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "contractVersionId": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "additionalProperties": false,
+      "description": "ContractApproved entity references."
+    }
+  }
+}

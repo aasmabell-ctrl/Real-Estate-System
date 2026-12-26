@@ -130,6 +130,11 @@ jobs:
         run: find contracts/openapi -type f \( -name '*.yaml' -o -name '*.yml' \) -print0 | xargs -0 -n1 uv tool run --from openapi-spec-validator==0.9.0 openapi-spec-validator
       - name: Validate event JSON schemas
         run: find contracts/events -type f -name '*.json' -print0 | xargs -0 -n1 uv tool run --from check-jsonschema==0.40.0 check-jsonschema --check-metaschema
+      - name: Check event references, examples and gateway consistency
+        run: >-
+          uv run --no-project --with jsonschema==4.26.0
+          --with openapi-schema-validator==0.9.0 --with PyYAML==6.0.5
+          python contracts/test_contracts.py
 
   secret-scan:
     runs-on: ubuntu-latest

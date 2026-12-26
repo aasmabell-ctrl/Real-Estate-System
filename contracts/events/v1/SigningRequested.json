@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dasso.invalid/events/v1/SigningRequested.json",
+  "title": "SigningRequested",
+  "type": "object",
+  "required": [
+    "eventType",
+    "sourceService",
+    "payload"
+  ],
+  "properties": {
+    "eventType": {
+      "const": "SigningRequested"
+    },
+    "sourceService": {
+      "const": "tenancy"
+    },
+    "payload": {
+      "type": "object",
+      "required": [
+        "tenantId",
+        "contractVersionId"
+      ],
+      "properties": {
+        "tenantId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "contractVersionId": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "additionalProperties": false,
+      "description": "SigningRequested entity references."
+    }
+  }
+}
