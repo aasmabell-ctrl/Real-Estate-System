@@ -1,5 +1,6 @@
 """Development-only settings for the tenancy service."""
 
+import json
 import os
 from pathlib import Path
 
@@ -15,8 +16,9 @@ def read_secret(name, fallback=""):
 
 SECRET_KEY = read_secret("DJANGO_SECRET_KEY") or get_random_secret_key()
 DEBUG = False
-ALLOWED_HOSTS = ["localhost", "127.0.0.1", "testserver"]
+ALLOWED_HOSTS = ["localhost", "127.0.0.1", "testserver", "tenancy"]
 INSTALLED_APPS = [
+    "service_passes",
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "rest_framework",
@@ -41,3 +43,5 @@ if os.environ.get("DB_HOST"):
 else:
     DATABASES = {"default": {"ENGINE": "django.db.backends.dummy"}}
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+SERVICE_NAME = "tenancy"
+SERVICE_PASS_PUBLIC_KEYS = json.loads(read_secret("SERVICE_PASS_PUBLIC_KEYS", "{}"))

@@ -26,7 +26,9 @@ services:
       - notifications_db
 
   identity:
-    build: ./services/identity
+    build:
+      context: ./services
+      dockerfile: identity/Dockerfile
     environment:
       DB_HOST: postgres
       DB_PORT: "5432"
@@ -43,9 +45,14 @@ services:
     networks:
       - identity_service
       - identity_db
+      - tenancy_service
+      - finance_service
+      - notifications_service
 
   tenancy:
-    build: ./services/tenancy
+    build:
+      context: ./services
+      dockerfile: tenancy/Dockerfile
     environment:
       DB_HOST: postgres
       DB_PORT: "5432"
@@ -64,7 +71,9 @@ services:
       - tenancy_db
 
   finance:
-    build: ./services/finance
+    build:
+      context: ./services
+      dockerfile: finance/Dockerfile
     environment:
       DB_HOST: postgres
       DB_PORT: "5432"
@@ -83,7 +92,9 @@ services:
       - finance_db
 
   notifications:
-    build: ./services/notifications
+    build:
+      context: ./services
+      dockerfile: notifications/Dockerfile
     environment:
       DB_HOST: postgres
       DB_PORT: "5432"

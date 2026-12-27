@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import subprocess
+import time
 import urllib.error
 import urllib.request
 
@@ -26,9 +27,14 @@ UNPUBLISHED_PORTS = (
 )
 
 
-def fetch(base_url: str, path: str) -> tuple[int, bytes]:
+def fetch(base_url: str, path: str, method: str = "GET") -> tuple[int, bytes]:
+    request = urllib.request.Request(
+        f"{base_url}{path}",
+        method=method,
+        headers={"X-User-ID": "fictional", "Authorization": "Bearer fictional"},
+    )
     try:
-        with urllib.request.urlopen(f"{base_url}{path}", timeout=3) as response:
+        with urllib.request.urlopen(request, timeout=3) as response:
             return response.status, response.read()
     except urllib.error.HTTPError as error:
         return error.code, error.read()
@@ -61,11 +67,39 @@ def main() -> None:
     assert b"DASSO" in body, body
 
     for route in SERVICE_ROUTES:
-        status, body = fetch(base_url, route)
+        # Compose reports running containers before Django starts listening.
+        for attempt in range(15):
+            status, body = fetch(base_url, route)
+            if status != 502 or attempt == 14:
+                break
+            time.sleep(1)
         assert status == 200, (route, status, body)
         assert json.loads(body) == {"status": "ok"}, (route, body)
 
-    rejected_routes = ["/dev/unknown/health/live/"]
+    status, body = fetch(base_url, "/api/v1/auth/session")
+    assert status == 401, (status, body)
+    assert json.loads(body)["status"] == 401
+
+    for route in ("login", "password/request", "password/reset", "2fa/authenticate"):
+        path = f"/api/v1/auth/{route}"
+        assert fetch(base_url, path, "POST")[0] == 403, path
+        assert fetch(base_url, path, "GET") == (404, b"Not found"), path
+    assert fetch(base_url, "/api/v1/auth/session", "DELETE")[0] == 403
+    assert fetch(base_url, "/api/v1/auth/session", "POST") == (404, b"Not found")
+    assert fetch(base_url, "/api/v1/auth/signup", "POST") == (404, b"Not found")
+
+    rejected_routes = [
+        "/dev/unknown/health/live/",
+        "/api/v1/auth/signup",
+        "/api/v1/auth/login",
+        "/api/v1/auth/session/extra",
+        "/api/v1/auth/session?extra=1",
+        "/api/v1/auth/session/",
+        "/api/v1/session",
+        "/internal/v1/session",
+        "/internal/v1/health/live/",
+        "/api/v1/tenants/unknown",
+    ]
     for service in SERVICE_NAMES:
         rejected_routes.extend(
             (

@@ -146,6 +146,7 @@ source = { virtual = "." }
 dependencies = [
     { name = "argon2-cffi" },
     { name = "cryptography" },
+    { name = "dasso-service-passes" },
     { name = "django" },
     { name = "django-allauth", extra = ["headless", "mfa"] },
     { name = "djangorestframework" },
@@ -164,6 +165,7 @@ dev = [
 requires-dist = [
     { name = "argon2-cffi", specifier = ">=25.1,<26" },
     { name = "cryptography", specifier = ">=50.0.0,<51" },
+    { name = "dasso-service-passes", directory = "../service_passes" },
     { name = "django", specifier = ">=5.2,<5.3" },
     { name = "django-allauth", extras = ["headless", "mfa"], specifier = "==65.23.3" },
     { name = "djangorestframework", specifier = ">=3.18.2,<3.19" },
@@ -176,6 +178,23 @@ dev = [
     { name = "pytest", specifier = ">=8.3,<9" },
     { name = "pytest-django", specifier = ">=4.11,<5" },
     { name = "ruff", specifier = ">=0.14,<0.15" },
+]
+
+[[package]]
+name = "dasso-service-passes"
+version = "0.1.0"
+source = { directory = "../service_passes" }
+dependencies = [
+    { name = "cryptography" },
+    { name = "django" },
+    { name = "pyjwt", extra = ["crypto"] },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "cryptography", specifier = ">=50.0.0,<51" },
+    { name = "django", specifier = ">=5.2,<5.3" },
+    { name = "pyjwt", extras = ["crypto"], specifier = ">=2.15,<3" },
 ]
 
 [[package]]

@@ -59,7 +59,7 @@ jobs:
           export DB_PASSWORD_FILE="$secrets_dir/identity_db_password"
           uv run --locked pytest --reuse-db
       - name: Audit Python runtime dependencies
-        run: uv export --locked --no-dev --no-emit-project -o /tmp/requirements.txt && uv tool run --from pip-audit==2.10.1 pip-audit -r /tmp/requirements.txt
+        run: uv export --locked --no-dev --no-emit-project --no-emit-package dasso-service-passes -o /tmp/requirements.txt && uv tool run --from pip-audit==2.10.1 pip-audit -r /tmp/requirements.txt
 
   frontend:
     runs-on: ubuntu-latest
@@ -133,6 +133,10 @@ jobs:
         run: python scripts/verify_database_persistence.py
       - name: Verify exact routes and unpublished ports
         run: python scripts/verify_local_routes.py
+      - name: Verify upstream health headers
+        run: python scripts/verify_gateway_headers.py
+      - name: Verify signed passes between private services
+        run: python scripts/verify_service_passes.py
       - name: Remove disposable stack and database volume
         if: always()
         run: docker compose down --volumes --remove-orphans

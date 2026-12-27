@@ -1,5 +1,6 @@
 """Development-only settings for the identity service."""
 
+import json
 import os
 from pathlib import Path
 
@@ -15,8 +16,9 @@ def read_secret(name, fallback=""):
 
 SECRET_KEY = read_secret("DJANGO_SECRET_KEY") or get_random_secret_key()
 DEBUG = False
-ALLOWED_HOSTS = ["localhost", "127.0.0.1", "testserver"]
+ALLOWED_HOSTS = ["localhost", "127.0.0.1", "testserver", "identity"]
 INSTALLED_APPS = [
+    "service_passes",
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
@@ -51,6 +53,8 @@ if os.environ.get("DB_HOST"):
 else:
     DATABASES = {"default": {"ENGINE": "django.db.backends.dummy"}}
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+SERVICE_NAME = "identity"
+SERVICE_PASS_PUBLIC_KEYS = json.loads(read_secret("SERVICE_PASS_PUBLIC_KEYS", "{}"))
 
 INSTALLED_APPS.append("accounts")
 AUTH_USER_MODEL = "accounts.User"
@@ -87,6 +91,8 @@ SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
 SESSION_COOKIE_AGE = 3600
 CSRF_COOKIE_SECURE = True
+# Only the private Caddy ingress sets this header from the actual connection.
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 EMAIL_BACKEND = "django.core.mail.backends.locmem.EmailBackend"
 AUTH_PASSWORD_VALIDATORS = [
     {
