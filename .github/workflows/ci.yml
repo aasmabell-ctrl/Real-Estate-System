@@ -33,7 +33,28 @@ jobs:
       - run: uv sync --locked --all-groups
       - run: uv run --locked ruff check .
       - run: uv run --locked ruff format --check .
-      - run: uv run --locked pytest
+      - if: matrix.service != 'identity'
+        run: uv run --locked pytest
+      - name: Test Identity against disposable PostgreSQL
+        if: matrix.service == 'identity'
+        run: |
+          set -eu
+          secrets_dir="$RUNNER_TEMP/identity-test-secrets"
+          python ../../scripts/setup_dev_secrets.py --directory "$secrets_dir"
+          trap 'docker rm -f dasso-identity-test >/dev/null' EXIT
+          docker run -d --rm --name dasso-identity-test -p 127.0.0.1::5432 \
+            -v "$secrets_dir/postgres_admin_password:/run/secrets/admin:ro" \
+            -v "$secrets_dir/identity_db_password:/run/secrets/identity:ro" \
+            -e POSTGRES_PASSWORD_FILE=/run/secrets/admin postgres:17.12
+          timeout 60s bash -c 'until docker exec dasso-identity-test pg_isready -h 127.0.0.1 -U postgres; do sleep 1; done'
+          docker exec dasso-identity-test psql -U postgres -X -v ON_ERROR_STOP=1 \
+            -c "DO \$\$ BEGIN EXECUTE format('CREATE ROLE identity_test LOGIN NOCREATEDB NOCREATEROLE NOSUPERUSER PASSWORD %L', trim(pg_read_file('/run/secrets/identity'), chr(10))); END \$\$;" \
+            -c 'CREATE DATABASE test_identity_t05 OWNER identity_test'
+          export DB_HOST=127.0.0.1 DB_NAME=identity_t05 DB_USER=identity_test
+          DB_PORT="$(docker port dasso-identity-test 5432 | cut -d: -f2)"
+          export DB_PORT
+          export DB_PASSWORD_FILE="$secrets_dir/identity_db_password"
+          uv run --locked pytest --reuse-db
       - name: Audit Python runtime dependencies
         run: uv export --locked --no-dev --no-emit-project -o /tmp/requirements.txt && uv tool run --from pip-audit==2.10.1 pip-audit -r /tmp/requirements.txt
 
