@@ -19,6 +19,7 @@ DEBUG = False
 ALLOWED_HOSTS = ["localhost", "127.0.0.1", "testserver", "identity"]
 INSTALLED_APPS = [
     "service_passes",
+    "service_passes.delivery",
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
@@ -109,3 +110,6 @@ PASSWORD_HASHERS = [
     "django.contrib.auth.hashers.Argon2PasswordHasher",
     "django.contrib.auth.hashers.PBKDF2PasswordHasher",
 ]
+
+EVENT_SCHEMAS = Path(__file__).resolve().parents[3] / "contracts/events/v1"
+RETRY_LANDLORD_ID = read_secret("RETRY_LANDLORD_ID")

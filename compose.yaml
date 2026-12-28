@@ -28,6 +28,8 @@ services:
   identity:
     build:
       context: ./services
+      additional_contexts:
+        events: ./contracts/events/v1
       dockerfile: identity/Dockerfile
     environment:
       DB_HOST: postgres
@@ -52,6 +54,8 @@ services:
   tenancy:
     build:
       context: ./services
+      additional_contexts:
+        events: ./contracts/events/v1
       dockerfile: tenancy/Dockerfile
     environment:
       DB_HOST: postgres
@@ -69,10 +73,14 @@ services:
     networks:
       - tenancy_service
       - tenancy_db
+      - finance_service
+      - notifications_service
 
   finance:
     build:
       context: ./services
+      additional_contexts:
+        events: ./contracts/events/v1
       dockerfile: finance/Dockerfile
     environment:
       DB_HOST: postgres
@@ -90,10 +98,13 @@ services:
     networks:
       - finance_service
       - finance_db
+      - notifications_service
 
   notifications:
     build:
       context: ./services
+      additional_contexts:
+        events: ./contracts/events/v1
       dockerfile: notifications/Dockerfile
     environment:
       DB_HOST: postgres

@@ -98,6 +98,7 @@ def main() -> None:
         "/api/v1/session",
         "/internal/v1/session",
         "/internal/v1/health/live/",
+        "/internal/v1/events/",
         "/api/v1/tenants/unknown",
     ]
     for service in SERVICE_NAMES:

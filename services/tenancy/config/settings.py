@@ -19,6 +19,7 @@ DEBUG = False
 ALLOWED_HOSTS = ["localhost", "127.0.0.1", "testserver", "tenancy"]
 INSTALLED_APPS = [
     "service_passes",
+    "service_passes.delivery",
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "rest_framework",
@@ -45,3 +46,6 @@ else:
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 SERVICE_NAME = "tenancy"
 SERVICE_PASS_PUBLIC_KEYS = json.loads(read_secret("SERVICE_PASS_PUBLIC_KEYS", "{}"))
+
+EVENT_SCHEMAS = Path(__file__).resolve().parents[3] / "contracts/events/v1"
+RETRY_LANDLORD_ID = read_secret("RETRY_LANDLORD_ID")
