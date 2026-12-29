@@ -25,6 +25,7 @@ INSTALLED_APPS = [
     "rest_framework",
 ]
 MIDDLEWARE = [
+    "service_passes.delivery.audit.Correlation",
     "django.middleware.security.SecurityMiddleware",
     "django.middleware.common.CommonMiddleware",
 ]
@@ -49,3 +50,23 @@ SERVICE_PASS_PUBLIC_KEYS = json.loads(read_secret("SERVICE_PASS_PUBLIC_KEYS", "{
 
 EVENT_SCHEMAS = Path(__file__).resolve().parents[3] / "contracts/events/v1"
 RETRY_LANDLORD_ID = read_secret("RETRY_LANDLORD_ID")
+
+# Request paths, headers and exception details can contain credentials.
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {
+        "discard": {"class": "logging.NullHandler"},
+        "structured": {"class": "logging.StreamHandler", "formatter": "json"},
+    },
+    "formatters": {"json": {"format": "%(message)s"}},
+    "loggers": {
+        "django": {"handlers": ["discard"], "propagate": False},
+        "django.server": {"handlers": ["discard"], "propagate": False},
+        "dasso.audit": {
+            "handlers": ["structured"],
+            "level": "INFO",
+            "propagate": False,
+        },
+    },
+}

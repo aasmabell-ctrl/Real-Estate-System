@@ -5,6 +5,7 @@ from django.http import JsonResponse
 from django.urls import path
 from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import ensure_csrf_cookie
+from service_passes.delivery.monitoring import poll, ready
 from service_passes.views import internal_liveness
 
 from accounts.recovery import CompleteReset, RequestReset
@@ -16,6 +17,8 @@ def liveness(request):
 
 urlpatterns = [
     path("health/live/", liveness),
+    path("health/ready/", ready),
+    path("api/v1/jobs/<str:service>/<uuid:job_id>", poll),
     path("internal/v1/health/live/", internal_liveness),
 ]
 

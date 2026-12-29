@@ -6,6 +6,7 @@ from django.db import transaction
 from django.db.models import Exists, OuterRef, Q
 from django.utils import timezone
 
+from .audit import record
 from .events import Conflict, encode
 from .models import Delivery, Job, Retry
 
@@ -71,6 +72,7 @@ def finish(job, error=""):
         job.status = "pending"
         job.due = timezone.now() + timedelta(seconds=2**job.attempts)
     job.save()
+    record("job.run", uuid4(), "failed" if error else "ok", entity=job.pk)
 
 
 def current(claimed):
@@ -141,6 +143,7 @@ def retry_failed(job_id, actor, *, kind):
     Retry.objects.create(
         job=job, actor=actor, attempts=job.attempts, last_error=job.last_error
     )
+    record("job.retry", uuid4(), "ok", actor=actor, entity=job.pk)
     job.attempts = 0
     job.status = "pending"
     job.due = timezone.now()

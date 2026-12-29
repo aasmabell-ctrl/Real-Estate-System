@@ -128,3 +128,16 @@ class Retry(Record):
     actor = models.UUIDField()
     attempts = models.PositiveIntegerField()
     last_error = models.CharField(max_length=64)
+
+
+class Audit(Record):
+    action = models.CharField(max_length=32)
+    correlation_id = models.UUIDField(db_index=True)
+    actor_type = models.CharField(max_length=32)
+    actor_reference = models.UUIDField(null=True)
+    entity_reference = models.UUIDField(null=True)
+    outcome = models.CharField(max_length=16)
+
+    class Meta:
+        db_table = "audit_logs"
+        default_permissions = ()

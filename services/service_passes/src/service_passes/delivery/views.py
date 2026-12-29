@@ -43,6 +43,7 @@ def receive(request):
         # T07 commits the inbox itself. Later domain handlers run in this transaction.
         handlers = getattr(settings, "EVENT_HANDLERS", {})
         accept(message, raw, sequence, handlers.get(message["eventType"]))
+        request.correlation = UUID(message["correlationId"])
     except InvalidPass:
         return JsonResponse({"code": "AUTHENTICATION_REQUIRED"}, status=401)
     except ForbiddenPass:

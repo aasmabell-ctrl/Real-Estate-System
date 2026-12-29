@@ -61,3 +61,31 @@ Run `python scripts/verify_event_delivery.py` on a fresh disposable Compose
 project only. It applies migrations, recreates receivers with a fictional trust
 map, sends two events to two consumers and simulates a lost acknowledgement
 followed by a restart. Remove the test stack and volume afterwards.
+
+## Monitoring and audit
+
+Apply `python manage.py migrate` locally in each service before using monitoring.
+Private GET `/health/ready/` checks the local job, audit and pass tables and
+returns only `ok` or `unavailable` (503). Liveness remains database-independent.
+Readiness covers these local dependencies, with no external provider checks.
+
+Grant `delivery.view_job` in Identity only to the authorised landlord. The
+session-authenticated GET `/api/v1/jobs/{service}/{uuid}` returns the service,
+job ID and status. The permission covers all jobs in this single-landlord
+system. A missing session returns 401, insufficient permission 403, and
+a missing job in the selected service 404. Remote polling requires Identity's
+`SERVICE_PASS_PRIVATE_KEY_FILE` and its public key in each receiver's trust
+map. The single-use `jobs.read` pass binds the target, job and correlation ID.
+Only Identity can invoke private `/internal/v1/jobs/{uuid}`.
+
+Each service records local audit actions with timestamps and restricted actor
+and resource references. There is no audit endpoint or default audit model
+permission. Restrict database access to authorised operators. JSON application
+logs carry only service, action, outcome and correlation UUID. The gateway
+generates a new correlation UUID and the receiver uses the authenticated value.
+Events use their validated envelope correlation ID. Browser headers cannot set
+the trace. Keep raw access logs disabled and protect audit data and backups.
+
+Run `python scripts/verify_monitoring.py` only on a fresh disposable stack.
+It migrates databases, recreates Finance with fictional trust settings,
+creates a fictional account and job and checks both audit records.

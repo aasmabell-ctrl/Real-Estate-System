@@ -26,6 +26,66 @@ def shell(service, code):
     )
 
 
+def configure_keys(sender, key_path, receivers):
+    public = shell(
+        sender,
+        f"""
+import os
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+from cryptography.hazmat.primitives.serialization import Encoding, PrivateFormat, PublicFormat, NoEncryption
+key = Ed25519PrivateKey.generate()
+with os.fdopen(os.open({key_path!r}, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600), 'wb') as stream:
+    stream.write(key.private_bytes(Encoding.PEM, PrivateFormat.PKCS8, NoEncryption()))
+print(key.public_key().public_bytes(Encoding.PEM, PublicFormat.SubjectPublicKeyInfo).decode())
+""",
+    )
+    with TemporaryDirectory() as tmp:
+        config = Path(tmp) / "receivers.json"
+        config.write_text(
+            json.dumps(
+                {
+                    "services": {
+                        name: {
+                            "environment": {
+                                "SERVICE_PASS_PUBLIC_KEYS": json.dumps({sender: public})
+                            }
+                        }
+                        for name in receivers
+                    }
+                }
+            )
+        )
+        compose(
+            "-f",
+            "compose.yaml",
+            "-f",
+            str(config),
+            "up",
+            "-d",
+            "--no-deps",
+            "--force-recreate",
+            "--wait",
+            *receivers,
+        )
+    for receiver in receivers:
+        shell(
+            sender,
+            f"""
+from time import sleep
+from urllib.error import URLError
+from urllib.request import urlopen
+for attempt in range(30):
+    try:
+        with urlopen("http://{receiver}:8000/health/live/", timeout=2):
+            break
+    except URLError:
+        sleep(0.5)
+else:
+    raise RuntimeError("Receiver did not start")
+""",
+        )
+
+
 def main():
     for service in ("tenancy", "finance", "notifications"):
         for app in ("service_passes", "delivery"):
@@ -41,49 +101,7 @@ def main():
             )
     key_path = f"/tmp/{uuid4()}.pem"
     try:
-        public = shell(
-            "tenancy",
-            f"""
-import os
-from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
-from cryptography.hazmat.primitives.serialization import Encoding, PrivateFormat, PublicFormat, NoEncryption
-key = Ed25519PrivateKey.generate()
-with os.fdopen(os.open({key_path!r}, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600), 'wb') as stream:
-    stream.write(key.private_bytes(Encoding.PEM, PrivateFormat.PKCS8, NoEncryption()))
-print(key.public_key().public_bytes(Encoding.PEM, PublicFormat.SubjectPublicKeyInfo).decode())
-""",
-        )
-        with TemporaryDirectory() as tmp:
-            config = Path(tmp) / "receivers.json"
-            config.write_text(
-                json.dumps(
-                    {
-                        "services": {
-                            name: {
-                                "environment": {
-                                    "SERVICE_PASS_PUBLIC_KEYS": json.dumps(
-                                        {"tenancy": public}
-                                    )
-                                }
-                            }
-                            for name in ("finance", "notifications")
-                        }
-                    }
-                )
-            )
-            compose(
-                "-f",
-                "compose.yaml",
-                "-f",
-                str(config),
-                "up",
-                "-d",
-                "--no-deps",
-                "--force-recreate",
-                "--wait",
-                "finance",
-                "notifications",
-            )
+        configure_keys("tenancy", key_path, ("finance", "notifications"))
         aggregate = str(uuid4())
         shell(
             "tenancy",

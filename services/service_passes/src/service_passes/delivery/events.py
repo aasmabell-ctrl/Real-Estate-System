@@ -5,6 +5,7 @@ from uuid import UUID
 from django.conf import settings
 from django.db import transaction
 
+from .audit import record as audit
 from .catalogue import validate
 from .models import Delivery, Inbox, Job, Outbox, RequestKey, Stream
 
@@ -96,6 +97,7 @@ def _publish(message, parent):
         Delivery.objects.create(
             job=job, event=event, stream=stream, sequence=stream.sequence
         )
+    audit("event.publish", message["correlationId"], "ok", entity=event.pk)
     return event
 
 
@@ -117,6 +119,13 @@ def accept(message, raw, sequence, apply):
             digest,
         ):
             raise Conflict("Event identity conflict")
+        audit(
+            "event.receive",
+            message["correlationId"],
+            "duplicate",
+            service=stream.publisher,
+            entity=existing.event_id,
+        )
         return False
     if sequence != stream.sequence + 1:
         raise Conflict("Delivery sequence gap or conflict")
@@ -137,4 +146,11 @@ def accept(message, raw, sequence, apply):
         raise Conflict("Event identity conflict")
     if apply is not None:
         apply(message)
+    audit(
+        "event.receive",
+        message["correlationId"],
+        "ok",
+        service=stream.publisher,
+        entity=message["eventId"],
+    )
     return True

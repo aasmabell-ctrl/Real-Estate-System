@@ -36,8 +36,8 @@ jobs:
       - name: Check shared Python code
         if: matrix.service == 'identity'
         run: |
-          uv run --locked ruff check ../service_passes ../../scripts/verify_event_delivery.py
-          uv run --locked ruff format --check ../service_passes ../../scripts/verify_event_delivery.py
+          uv run --locked ruff check ../service_passes ../../scripts/verify_event_delivery.py ../../scripts/verify_monitoring.py
+          uv run --locked ruff format --check ../service_passes ../../scripts/verify_event_delivery.py ../../scripts/verify_monitoring.py
       - if: matrix.service != 'identity'
         run: uv run --locked pytest
       - name: Test Identity against disposable PostgreSQL
@@ -136,6 +136,11 @@ jobs:
         run: python scripts/verify_database_isolation.py
       - name: Verify database restart persistence
         run: python scripts/verify_database_persistence.py
+      - name: Apply local audit migrations
+        run: |
+          for service in identity tenancy finance notifications; do
+            docker compose exec -T "$service" .venv/bin/python manage.py migrate delivery --noinput
+          done
       - name: Verify exact routes and unpublished ports
         run: python scripts/verify_local_routes.py
       - name: Verify upstream health headers
@@ -144,6 +149,8 @@ jobs:
         run: python scripts/verify_service_passes.py
       - name: Verify event delivery and recovery
         run: python scripts/verify_event_delivery.py
+      - name: Verify protected monitoring
+        run: python scripts/verify_monitoring.py
       - name: Remove disposable stack and database volume
         if: always()
         run: docker compose down --volumes --remove-orphans

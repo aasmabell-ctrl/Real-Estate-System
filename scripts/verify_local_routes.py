@@ -88,7 +88,17 @@ def main() -> None:
     assert fetch(base_url, "/api/v1/auth/session", "POST") == (404, b"Not found")
     assert fetch(base_url, "/api/v1/auth/signup", "POST") == (404, b"Not found")
 
+    job = "00000000-0000-4000-8000-000000000001"
+    for service in SERVICE_NAMES:
+        path = f"/api/v1/jobs/{service}/{job}"
+        assert fetch(base_url, path)[0] == 401
+        assert fetch(base_url, path, "POST") == (404, b"Not found")
     rejected_routes = [
+        f"/internal/v1/jobs/{job}",
+        f"/api/v1/jobs/unknown/{job}",
+        "/api/v1/jobs/finance/not-a-uuid",
+        "/api/v1/audit/",
+        "/dev/finance/health/ready/",
         "/dev/unknown/health/live/",
         "/api/v1/auth/signup",
         "/api/v1/auth/login",
