@@ -487,15 +487,15 @@ Do not directly overwrite confirmed historical amounts.
 
 Initial rent:
 
-`monthly_base_rent × 6`
+`monthly_rent_including_charges × 6`
 
 Subsequent quarterly rent:
 
-`monthly_base_rent × 3`
+`monthly_rent_including_charges × 3`
 
 Security deposit:
 
-`monthly_base_rent × 2`
+`monthly_rent_including_charges × 2`
 
 Monthly communal charge:
 
@@ -505,19 +505,11 @@ Initial advance rent and security deposits are payable at signing.
 
 Subsequent quarterly rent is billed on the first day of the relevant payment month and payable by the fifth.
 
-Communal charges:
-
-- Are separate from rent.
-- Are normally due on the first day of each month.
-- Are charged in full for the initial partial month.
-- Are due on the move-in date when the tenancy begins after the first.
-- Are charged in full for the final partial month.
-
-Prevent duplicate monthly communal obligations during automatic renewals.
+For new agreements, the quoted monthly rent includes 50,000 FCFA in communal charges per tenant. Collect six months of inclusive rent at signing, then three months in advance each quarter. The included component is 300,000 FCFA at signing and 150,000 FCFA per quarter. Charge each instalment once. Renewal preserves the tenancy ID and existing deposit. Confirm partial periods, turnover and allocation of the included component before implementing affected cases.
 
 ### Standard financial amounts
 
-| Apartment | Monthly rent | Initial rent | Quarterly rent | Deposit |
+| Apartment | Monthly rent including charges | Initial rent | Quarterly rent | Deposit |
 |---|---:|---:|---:|---:|
 | A1 | 550,000 | 3,300,000 | 1,650,000 | 1,100,000 |
 | A2 | 550,000 | 3,300,000 | 1,650,000 | 1,100,000 |
@@ -537,17 +529,14 @@ For a B2 tenant moving in on 15 January 2027:
 - Initial rent: 4,500,000 FCFA, payable at signing.
 - Security deposit: 1,500,000 FCFA, payable at signing.
 - Initial rental coverage: 15 January through 14 July.
-- First communal charge: 50,000 FCFA, payable on 15 January.
-- Subsequent communal charges: payable on the first of each month.
+- The advance includes 300,000 FCFA in communal charges. Each quarter includes 150,000 FCFA.
 - Next quarterly rental bill: 1 July.
 - Quarterly payment deadline: 5 July.
 - Quarterly rental coverage: 15 July through 14 October.
 - Following quarterly rental bill: 1 October.
 - Following quarterly deadline: 5 October.
 
-If the tenant leaves on 14 January 2028, the final January communal charge is still the full 50,000 FCFA.
-
-This results in thirteen chargeable calendar months across the twelve-month mid-month tenancy, assuming continuous occupancy and full initial and final partial-month charges.
+For the full year ending 14 January 2028, the 9,000,000 FCFA rent includes 600,000 FCFA in charges. The calendar boundary creates no extra instalment.
 
 Do not generate a duplicate January charge if the same tenancy renews.
 
@@ -897,9 +886,9 @@ Distinguish:
 
 | Category | Monthly (FCFA) | Annual (FCFA) |
 |---|---:|---:|
-| Base rental income | 4,450,000 | 53,400,000 |
-| Communal charges | 400,000 | 4,800,000 |
-| Potential total revenue | 4,850,000 | 58,200,000 |
+| Rent excluding communal charges | 4,050,000 | 48,600,000 |
+| Included communal charges | 400,000 | 4,800,000 |
+| Total potential revenue | 4,450,000 | 53,400,000 |
 
 Annualised estimated expenses:
 
@@ -910,7 +899,7 @@ Annualised estimated expenses:
 
 Total annualised expenses: 4,600,000 FCFA.
 
-Estimated operating surplus: 53,600,000 FCFA annually.
+Estimated operating surplus: 48,800,000 FCFA annually.
 
 These figures are projections under full occupancy and collection assumptions, not verified actual financial records or statutory net profit.
 

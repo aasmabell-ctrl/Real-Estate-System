@@ -361,7 +361,7 @@ Updating an apartment's current official price must not alter existing signed te
 
 ### Initial apartment inventory
 
-| Apartment | Type | Bedrooms | Monthly base rent |
+| Apartment | Type | Bedrooms | Monthly rent including charges |
 |---|---|---:|---:|
 | A1 | Apartment | 2 | 550,000 |
 | A2 | Apartment | 2 | 550,000 |
@@ -372,7 +372,7 @@ Updating an apartment's current official price must not alter existing signed te
 | B3 | Duplex | 3 | 750,000 |
 | B4 | One-bedroom studio | 1 | 400,000 |
 
-All amounts are in FCFA and exclude communal charges.
+Quoted rents include 50,000 FCFA per month in communal charges. In the proposed schema, `monthly_base_rent` represents the remainder after deducting `monthly_communal_charge` from the quoted rent. Use their sum for advance, quarterly and deposit calculations. Preserve the signed basis for historical agreements.
 
 Document these as initial seed data.
 

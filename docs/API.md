@@ -1,10 +1,14 @@
 # DASSO API and events — draft for review
 
-This contract-only slice proposes four read operations and the initial event catalogue. It follows [ADR-031](DECISIONS.md#adr-031--approved-api-baseline-consolidated), the [SRS](SRS.md) and the [architecture](ARCHITECTURE.md#business-event-architecture). The routes below are proposals. The local health adapters remain the only implemented HTTP endpoints.
+This contract-only slice proposes four read operations and the initial event catalogue. It follows [ADR-031](DECISIONS.md#adr-031--approved-api-baseline-consolidated), the [SRS](SRS.md) and the [architecture](ARCHITECTURE.md#business-event-architecture). The routes below are proposals. Identity implements private browser authentication under `/api/v1/auth/`. See the [authentication guide](../services/identity/AUTHENTICATION.md).
+
+## Implemented job polling
+
+The landlord can use `GET /api/v1/jobs/{service}/{uuid}` with an authenticated session and Identity’s `delivery.view_job` permission. The response contains `service`, `jobId` and `status`. Identity uses a single-use pass for remote polling. Each service exposes private readiness at `GET /health/ready/`. See the [monitoring guide](../services/service_passes/README.md#monitoring-and-audit).
 
 ## Read operations
 
-The [gateway](../contracts/openapi/gateway.yaml) exposes only the following proposed paths under `/api/v1`. Each maps to the same suffix under `/internal/v1` in its owning service.
+The [draft gateway specification](../contracts/openapi/gateway.yaml) proposes these paths under `/api/v1`. Each would map to the same suffix under `/internal/v1` in its owning service. Caddy routes browser authentication under `/api/v1/auth/`. Single-use passes cover private `GET /internal/v1/health/live/` and signed `POST /internal/v1/events/` to Finance and Notifications. See the [service pass guide](../services/service_passes/README.md).
 
 | Owner | GET suffix | Result |
 |---|---|---|
@@ -13,9 +17,9 @@ The [gateway](../contracts/openapi/gateway.yaml) exposes only the following prop
 | [Finance](../contracts/openapi/finance.yaml) | /obligations/{obligationId} | Obligation UUID and outstanding whole FCFA |
 | [Notifications](../contracts/openapi/notifications.yaml) | /notifications/{notificationId} | Notification UUID and delivery state |
 
-The gateway checks the landlord session, strips client identity headers and forwards a signed credential limited to the intended service and operation. The owning service checks scope and resource access. Missing or invalid authentication returns 401, insufficient scope 403, unavailable records 404 and unavailable services 503. Errors carry a safe code, message and correlation UUID. No credentials, tenant details or internal traces belong in errors.
+Under the proposed read design, the gateway would check the landlord session, strip client identity headers and forward a signed credential limited to the intended service and operation. The owning service would check scope and resource access. Missing or invalid authentication returns 401, insufficient scope 403, unavailable records 404 and unavailable services 503. Errors carry a safe code, message and correlation UUID. No credentials, tenant details or internal traces belong in errors.
 
-The cookie name and bearer transport are proposals pending T05 and T45. Native Allauth routes, writes, uploads, collection pagination, polling and event ingestion require separate operation designs. The approved defaults for future collections are 20 items and a maximum of 100. State changes require explicit actions, applicable idempotency checks and browser CSRF protection.
+Identity uses Django’s default `sessionid` cookie. Forwarding the proposed business reads requires separate route and permission decisions. The approved defaults for future collections are 20 items and a maximum of 100. State changes require explicit actions, applicable idempotency checks and browser CSRF protection.
 
 ### Proposed access and error handling
 
@@ -85,7 +89,7 @@ For an event caused by another event, require causationId equal to the triggerin
 
 ## Decisions before finalization
 
-Tenancy may emit TenancyActivated only after the landlord verifies the tenant's signature, completes or records the landlord signature, and archives the complete agreement and signed pages. Finance must also confirm full allocation of both initial rent and the security deposit for that tenancy. A partial allocation or unallocated credit cannot satisfy either obligation. This rule does not require settlement of communal charges.
+Tenancy may emit TenancyActivated only after the landlord verifies the tenant's signature, completes or records the landlord signature, and archives the complete agreement and signed pages. Finance must also confirm full allocation of both initial rent and the security deposit for that tenancy. A partial allocation or unallocated credit cannot satisfy either obligation. The earlier exception for separate communal charges needs owner clarification for inclusive rent. Confirm how Finance proves settlement if an included component remains unpaid.
 
 Tenancy checks settlement directly with Finance before emitting TenancyActivated. Finance must return the two obligations for the same tenancy, with confirmed allocations covering each amount and zero outstanding balances. If either obligation is missing, the response is inconsistent, or Finance is unavailable, Tenancy leaves activation pending. A payment notice cannot substitute for this check.
 
@@ -115,7 +119,7 @@ Use fictional UUIDs throughout. These cases specify expected behavior for future
 | Signing is complete and archived, but initial rent is only partly allocated | No TenancyActivated event |
 | Signing is complete and archived, but the deposit is only partly allocated | No TenancyActivated event |
 | Signing is complete and archived, and initial rent and deposit are fully allocated | The tenancy is eligible for activation |
-| Signing is complete and archived, initial rent and deposit are fully allocated, and communal charges remain outstanding | The tenancy is eligible for activation |
+| Signing is complete and archived, but an included communal component remains unpaid | Owner decision required on settlement evidence and the earlier separate-charge exception |
 | Finance is unavailable or returns settlement evidence for another tenancy | Keep activation pending and emit no TenancyActivated event |
 | Finance confirms a payment and the event is retried | Maintain one logical notification per authorised recipient. Reconcile an ambiguous provider result before retrying delivery. |
 | A renewal repeats the tenancy UUID | Preserve the tenancy and avoid duplicate initial obligations |

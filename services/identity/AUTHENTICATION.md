@@ -34,8 +34,8 @@ The development mail backend keeps messages in memory. Tests exercise recovery
 without sending mail. Real delivery requires an approved mail configuration.
 The local rate limiter uses a single-process cache. Shared enforcement and
 trusted client IP handling must be verified before multi-worker operation.
-The T06 gateway must forward only the allowed operations. The development
-Caddy adapters expose health checks only.
+Caddy forwards the exact methods and paths listed above. The default local
+HTTP listener supports route checks. Use HTTPS for secure browser cookies.
 
 Run `uv run --locked pytest --reuse-db` with the database variables pointing
 to a disposable PostgreSQL instance and a pre-created test database named

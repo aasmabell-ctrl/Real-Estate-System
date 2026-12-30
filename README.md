@@ -2,7 +2,15 @@
 
 ## Project status
 
-Requirements gathering and implementation are in progress. DASSO is intended as a private application for Résidence DASSO in Bali, Douala, Cameroon; its GitHub repository is public. One developer leads implementation with Asma responsible for business and data analysis. [Commit `917b518`](https://github.com/aasmabell-ctrl/Real-Estate-System/commit/917b518a0d65bac2800499da2923e27c3d1d0cd7), published on `origin/main`, contains the T01 reconciliation and T02/T03 development foundation: four Django service scaffolds, a minimal React shell, PostgreSQL 17 with four isolated local databases, and Caddy development routing. Before the commit, Testing independently passed the corrected T03 implementation, database, security and integration re-review for the 69-path aggregate `4c1523aa21e774a05a5a51b5d840f12e2e4a663d8ce477bae182b7fcb9da96ff`, based on `c4500508d7b7b0228597949008469df86ffd27e6`. This foundation is not a business application: login and domain functionality remain unimplemented, CI is pending T04, no PR or merge is recorded for this direct `main` push, and nothing has been deployed. Commit and push do not constitute owner acceptance. See the [central roadmap status record](docs/PROJECT_ROADMAP.md#feature-status-and-evidence-record) for the separately tracked approval, implementation, review, Git, acceptance and deployment states.
+Requirements gathering and implementation are in progress. DASSO is intended as a private application for Résidence DASSO in Bali, Douala, Cameroon; its GitHub repository is public. One developer leads implementation with Asma responsible for business and data analysis. [Commit `917b518`](https://github.com/aasmabell-ctrl/Real-Estate-System/commit/917b518a0d65bac2800499da2923e27c3d1d0cd7), published on `origin/main`, contains the T01 reconciliation and T02/T03 development foundation: four Django service scaffolds, a minimal React shell, PostgreSQL 17 with four isolated local databases, and Caddy development routing. Before the commit, Testing independently passed the corrected T03 implementation, database, security and integration re-review for the 69-path aggregate `4c1523aa21e774a05a5a51b5d840f12e2e4a663d8ce477bae182b7fcb9da96ff`, based on `c4500508d7b7b0228597949008469df86ffd27e6`. [Commit `8d6d03d`](https://github.com/aasmabell-ctrl/Real-Estate-System/commit/8d6d03db53cc99485d375dadad856ede99eee0fb), also published on `origin/main`, adds the T04 CI workflow, lint/test tooling and contract-presence validation. The follow-up workflow fix passed hosted Compose integration, including database isolation, restart persistence and routing. All ten executed CI jobs passed on the technical drafts. The owner accepted T04 tooling and the verified board. T45 policy approval remains pending. See [commit 5293509](https://github.com/aasmabell-ctrl/Real-Estate-System/commit/529350995bd1e35d8521d9516fb8cfb0dbff7013), [CI run 51971486602](https://github.com/aasmabell-ctrl/Real-Estate-System/actions/runs/51971486602) and the [roadmap](docs/PROJECT_ROADMAP.md#feature-status-and-evidence-record).
+
+The owner accepted the reviewed T05 landlord authentication scope. Identity supports login, logout, database sessions, password recovery and MFA. The dependency fix pinned `cryptography` 50.0.2 and the hosted audit passed. See the [Identity guide](services/identity/AUTHENTICATION.md) and [CI run 52144019457](https://github.com/aasmabell-ctrl/Real-Estate-System/actions/runs/52144019457).
+
+The owner accepted the reviewed T06 gateway scope. Caddy routes browser authentication and filters incoming headers. See [commit cadd37d](https://github.com/aasmabell-ctrl/Real-Estate-System/commit/cadd37dd3f7d13e90f8810bd87957c0c583f01c1) and [CI run 52179847115](https://github.com/aasmabell-ctrl/Real-Estate-System/actions/runs/52179847115).
+
+T07 adds signed private event delivery, durable inbox and outbox records, and database-backed jobs. Testing new passed the concurrency correction on the reviewed 35-file scope. All ten hosted jobs passed, including Compose event delivery and recovery. GitHub skipped dependency review on the direct push. The owner accepted the reviewed development scope on 30 December 2026. See the [delivery guide](services/service_passes/README.md#event-delivery-and-jobs), [commit 8468ad2](https://github.com/aasmabell-ctrl/Real-Estate-System/commit/8468ad290ac144a85262639de97ed921f4adb7cb) and [CI run 52374695512](https://github.com/aasmabell-ctrl/Real-Estate-System/actions/runs/52374695512).
+
+T08 adds restricted audit records, redacted logs, request correlation, private readiness checks and authenticated job polling. Testing new verified the redaction correction on the reviewed 22-file scope. All ten CI jobs passed, including protected monitoring in Compose. GitHub skipped dependency review on the direct push. The owner accepted the reviewed development scope on 30 December 2026. See the [monitoring guide](services/service_passes/README.md#monitoring-and-audit), [commit 5f7dfec](https://github.com/aasmabell-ctrl/Real-Estate-System/commit/5f7dfec23bc4c792bfbea205129efe12c8b099f2) and [CI run 52539013162](https://github.com/aasmabell-ctrl/Real-Estate-System/actions/runs/52539013162).
 
 ## Table of contents
 
@@ -15,7 +23,7 @@ The [SRS v1.0](docs/SRS.md), [architecture specification](docs/ARCHITECTURE.md),
 - [Project roadmap](docs/PROJECT_ROADMAP.md), [technical checklist](docs/PERSONAL_DEVELOPMENT_CHECKLIST.md), and [Asma's business checklist](docs/ASMA_WORK_CHECKLIST.md).
 - [Project chat workflow](docs/WORKFLOW.md) and [agent instructions](AGENTS.md).
 
-Outstanding deliverables: `docs/API.md`, supporting API documentation, OpenAPI specifications for the four services and gateway, versioned business-event and common envelope schemas, and API acceptance scenarios. Their absence does not invalidate the approved high-level API choices. See the [T01 gap register](docs/T01_GAP_REGISTER.md).
+The [API draft](docs/API.md) covers four proposed reads and the initial event catalogue. The [T45 proposal](docs/T45_PROTOCOL_PROPOSAL.md) awaits owner review. Further interface documentation and acceptance scenarios are tracked in the [T01 gap register](docs/T01_GAP_REGISTER.md).
 
 - [Project overview](#project-overview)
 - [Property information](#property-information)
@@ -85,7 +93,7 @@ All monetary values are denominated in Central African CFA francs, using the ISO
 
 ### Apartment inventory
 
-| Apartment | Type | Bedrooms | Monthly base rent |
+| Apartment | Type | Bedrooms | Monthly rent including charges |
 |---|---|---:|---:|
 | A1 | Apartment | 2 | 550,000 FCFA |
 | A2 | Apartment | 2 | 550,000 FCFA |
@@ -96,7 +104,7 @@ All monetary values are denominated in Central African CFA francs, using the ISO
 | B3 | Duplex | 3 | 750,000 FCFA |
 | B4 | One-bedroom studio | 1 | 400,000 FCFA |
 
-These are the latest supplied rental prices. Use them as the standard base rental prices for new agreements, excluding communal charges.
+The listed rents include the communal component for new agreements.
 
 Historical signed agreements may contain different rental amounts.
 
@@ -217,7 +225,7 @@ Ordinary payment reminder emails are not substitutes for formal legal notices.
 
 The standard rental payment arrangement is:
 
-- Six months' base rent payable upfront upon signing.
+- Six months of inclusive rent payable upfront at signing.
 - Subsequent rental payments are made quarterly in advance.
 - Subsequent quarterly rent is payable by the fifth day, according to the existing contracts.
 - Rental prices and payment frequencies are not individually negotiable by tenants.
@@ -230,43 +238,23 @@ Quarterly rent is billed on the first and due by the fifth, even for mid-month t
 
 ### Communal charges
 
-The confirmed current business rules are:
-
-- Each tenant pays 50,000 FCFA in communal charges every month.
-- Communal charges are separate from base rent.
-- Communal charges are collected monthly.
-- Charges are normally due on the first of each month. For a move-in after the first, the full initial monthly charge is due on the move-in date. The full charge also applies to a final partial month.
-- Communal charges must have their own payment schedule, balance and payment history.
+For new agreements, the quoted monthly rent includes 50,000 FCFA in communal charges per tenant. Collect six months of inclusive rent at signing, then three months in advance each quarter. The included component is 300,000 FCFA at signing and 150,000 FCFA per quarter. Charge each instalment once. Confirm partial periods, turnover and allocation of the included component before implementing affected cases.
 
 Communal charges contribute towards maintaining shared facilities, building security and shared water and electricity infrastructure.
 
 They do not cover individual tenant utility consumption.
 
-Some historical contracts state that communal charges are collected six months upfront and quarterly thereafter. One historical contract also includes communal charges in the quoted rent.
-
-The newly confirmed business practice takes precedence for new agreements, subject to approval of updated contract wording.
-
-Historical signed agreements must remain unchanged.
-
-Proposed updated French clause:
-
-"Chaque locataire devra contribuer à la prise en charge des dépenses communes à hauteur de 50 000 FCFA (cinquante mille francs CFA) par mois. Cette contribution est payable mensuellement, séparément du loyer."
-
-This wording is provisional until formally approved.
+Preserve each historical signed agreement and its original payment terms. The owner directed use of the A02 contract charging terms. See [ADR-032](DECISIONS.md#adr-032--inclusive-rent-and-communal-charges).
 
 ### Security deposits
 
-The standard tenancy contracts specify a security deposit equivalent to two months' monthly rent.
+The refundable deposit equals two months of the quoted monthly rent including charges. It is payable at signing. Renewal requires neither a fresh deposit nor another six-month advance.
 
-The approved calculation for new agreements is:
+`security_deposit = monthly_rent_including_charges * 2`
 
-`security_deposit = monthly_base_rent * 2`
+The landlord and Asma approved the private A02 references for business use. Approval of final production wording remains a release gate.
 
-Communal charges are excluded.
-
-Final standardised contract wording still requires landlord approval.
-
-| Apartment | Security deposit | Six months' advance rent |
+| Apartment | Security deposit | Six months' inclusive advance rent |
 |---|---:|---:|
 | A1 | 1,100,000 | 3,300,000 |
 | A2 | 1,100,000 | 3,300,000 |
@@ -591,9 +579,9 @@ Approved rent reminder intervals, relative to the payment deadline:
 | Rent overdue by 7 days | Yes | Yes |
 | Rent overdue by 30 days | Yes | Yes |
 
-These rent intervals are approved; the separate communal reminder schedule remains undecided.
+The approved rent reminders follow the inclusive instalment deadlines. T50 must resolve any separate communal notices.
 
-Communal charge reminders should have an independent schedule.
+Avoid duplicate notices for the same amount.
 
 Every notification should use current financial records and actual outstanding balances.
 
@@ -680,9 +668,9 @@ At full occupancy, using the latest standard rental prices:
 
 | Category | Monthly amount | Annual amount |
 |---|---:|---:|
-| Base rental income | 4,450,000 | 53,400,000 |
-| Communal charges | 400,000 | 4,800,000 |
-| Total potential revenue | 4,850,000 | 58,200,000 |
+| Rent excluding communal charges | 4,050,000 | 48,600,000 |
+| Included communal charges | 400,000 | 4,800,000 |
+| Total potential revenue | 4,450,000 | 53,400,000 |
 
 All amounts are in FCFA.
 
@@ -706,17 +694,17 @@ Do not invent individual expense amounts.
 
 | Metric | Annual amount |
 |---|---:|
-| Potential rental income | 53,400,000 |
-| Potential communal charge income | 4,800,000 |
-| Potential total revenue | 58,200,000 |
+| Rent excluding communal charges | 48,600,000 |
+| Included communal charges | 4,800,000 |
+| Potential total revenue | 53,400,000 |
 | Listed annualised operating expenses | 4,600,000 |
-| Estimated operating surplus | 53,600,000 |
+| Estimated operating surplus | 48,800,000 |
 
 Additional projections:
 
 - Average monthly operating expenses: approximately 383,333 FCFA.
-- Average monthly operating surplus: approximately 4,466,667 FCFA.
-- Estimated operating surplus margin: approximately 92.1%.
+- Average monthly operating surplus: approximately 4,066,667 FCFA.
+- Estimated operating surplus margin: approximately 91.4%.
 - Potential annual communal charge surplus: 200,000 FCFA, assuming all listed expenses are allocated to communal charges.
 
 These figures are projections, not actual recorded financial results.
@@ -747,7 +735,7 @@ For example:
 
 If a tenant pays six months' rent upfront for apartment B2, the landlord receives 4,500,000 FCFA immediately.
 
-However, that payment represents six months of rental income at 750,000 FCFA per month.
+The six months at 750,000 FCFA each include 300,000 FCFA in communal charges.
 
 The application must not incorrectly present the entire payment as earned rental income for the month in which it was received.
 
@@ -962,7 +950,7 @@ See the [architecture specification](docs/ARCHITECTURE.md) for service, data own
 
 Use a monorepo approach containing both frontend and backend code.
 
-The approved monorepo design contains `frontend/`, independent `services/identity/`, `services/tenancy/`, `services/finance/` and `services/notifications/`, technical interface schemas under `contracts/`, `infrastructure/` and `docs/`. The published foundation has created the frontend and four service scaffolds, their independent configuration, dependencies, lockfiles, health tests and images, plus local infrastructure. Identity also has a custom-user initial migration; the other business/domain migrations, technical interface schemas and API documentation remain unimplemented. See the [proposed structure](docs/ARCHITECTURE.md#repository-architecture).
+The approved monorepo design contains `frontend/`, independent `services/identity/`, `services/tenancy/`, `services/finance/` and `services/notifications/`, technical interface schemas under `contracts/`, `infrastructure/` and `docs/`. The published foundation has created the frontend and four service scaffolds, their independent configuration, dependencies, lockfiles, health tests and images, plus local infrastructure. Identity includes custom-user and email identity migrations. Business migrations remain planned. Draft interface schemas and API documentation are available for review. See the [proposed structure](docs/ARCHITECTURE.md#repository-architecture).
 
 The existing `.venv` directory is a local development environment and must not be committed to version control.
 
@@ -1152,9 +1140,9 @@ Follow maintainable software engineering practices.
 - Enforce authentication and permissions at the backend.
 - Provide consistent validation errors.
 - Document endpoints and request/response schemas.
-- Use contract-first OpenAPI 3.0.3, drf-spectacular, Swagger UI and openapi-typescript. Public API routes use `/api/v1/`; internal interfaces use `/internal/v1/`. Standardize JSON errors, paginate at 20 by default (maximum 100), use idempotency for sensitive and financial operations, and use HTTP polling and explicit lifecycle actions. Detailed schemas and contracts remain missing.
+- Use contract-first OpenAPI 3.0.3, drf-spectacular, Swagger UI and openapi-typescript. Public API routes use `/api/v1/`; internal interfaces use `/internal/v1/`. Standardize JSON errors, paginate at 20 by default (maximum 100), use idempotency for sensitive and financial operations, and use HTTP polling and explicit lifecycle actions.
 
-The approved API baseline is recorded; detailed endpoint and event schemas still need to be documented.
+The first draft covers four read operations. Further endpoints require contract design and review.
 
 ---
 
@@ -1184,7 +1172,7 @@ Critical test scenarios include:
 - Security deposit calculations.
 - Initial six-month rent calculations.
 - Quarterly rent obligations.
-- Monthly communal charge obligations.
+- Included communal components and duplicate charge prevention.
 - Contract renewal handling.
 - Prevention of overlapping tenancies.
 - Partial payments.
@@ -1288,7 +1276,7 @@ Document the following proposed development phases.
 
 - Implement payment obligations.
 - Implement rental payment schedules.
-- Implement monthly communal charges.
+- Track the communal component within rent instalments.
 - Implement security deposit tracking.
 - Implement manual payments.
 - Implement payment allocation.
@@ -1366,7 +1354,7 @@ Known historical contract inconsistencies include:
 - Some agreements specify communal charges separately, while one B2 agreement includes them in the stated rent.
 - One B2 agreement states 700,000 FCFA numerically but 750,000 FCFA in words.
 - Older B1 and B2 agreements contain rental amounts different from the latest supplied prices.
-- Historical communal charge payment schedules differ from the newly confirmed monthly collection arrangement.
+- Historical communal charge schedules vary. Apply the signed terms to each historical agreement.
 - Some templates contain old contract dates.
 - Article 13 is duplicated in the supplied tenancy agreement structure.
 - The property condition report references a potentially incorrect contract article.
@@ -1393,11 +1381,11 @@ The [local development guide](docs/DEVELOPMENT.md) documents the current non-sec
 
 ### Running the application
 
-The local foundation can run the minimal React shell and four Django service liveness endpoints through Docker Compose; see the [local development guide](docs/DEVELOPMENT.md). Login, gateway behaviour and business/domain features are not implemented, and the local development routes are not application API contracts.
+Docker Compose serves the React shell and four development health checks. Caddy forwards the allowed authentication requests to Identity. Browser sessions require HTTPS. See the [local development guide](docs/DEVELOPMENT.md).
 
 ### Testing
 
-The [local development guide](docs/DEVELOPMENT.md) lists the implemented foundation checks for service health, database isolation and persistence, local routing and secret-path safety. The broader business, security, integration and release tests in this README remain planned; CI is pending T04.
+The [local development guide](docs/DEVELOPMENT.md) lists the implemented foundation checks for service health, database isolation and persistence, local routing, secret-path safety, backend/frontend quality and contract presence. CI passed the draft contract checks and Compose integration. Broader business and release tests remain planned. See [CI run 51971486602](https://github.com/aasmabell-ctrl/Real-Estate-System/actions/runs/51971486602).
 
 ## Deployment
 

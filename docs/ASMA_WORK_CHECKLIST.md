@@ -171,7 +171,11 @@ The 2-hour assignment is cancelled. The approved business facts are consolidated
 
 #### A02 — Reference Contract Preparation
 
-**Start:** 16 Dec 2026 | **Deadline:** 16 Dec 2026 | **Effort:** 5 h | **Priority:** P0 | **Status:** Not started
+**Start:** 16 Dec 2026 | **Deadline:** 16 Dec 2026 | **Effort:** 5 h | **Priority:** P0 | **Status:** Private references approved for use. A02 acceptance pending.
+
+On 30 December 2026 the owner confirmed that Asma and the landlord approved the original private A02 set as the business reference. Legal validation was reported. Independent verification of the reviewer and scope, Docxtpl rendering, and the outstanding factual and date checks remain pending. Keep all materials in the private workspace. The handoff confirms that the 12 cleaned files were also preserved privately and verified by SHA-256.
+
+GitHub closed [PR #2](https://github.com/aasmabell-ctrl/Real-Estate-System/pull/2) without merging after the branch returned to `5f7dfec`. The PR shows zero changed files. Both earlier revisions remained retrievable by SHA at the last reported check. The branch reset alone leaves the extent of prior exposure unresolved.
 
 **Dependencies:** Three historical agreements (A1, B1 and B2) and `PROPERTY_INFORMATION.pdf`, `PAYMENT_RULES.pdf`, `CONTRACT_REQUIREMENTS.pdf` in the private business workspace. A01 is cancelled and is not a prerequisite.
 
@@ -183,7 +187,7 @@ The 2-hour assignment is cancelled. The approved business facts are consolidated
 - [ ] A02.02 — Prepare a reusable French reference draft preserving unchanged clauses; flag proposed wording changes rather than granting legal approval. (45 min)
 - [ ] A02.03 — Apply apartment-specific property descriptions and prices across all eight drafts, keeping unknown details visibly flagged. (60 min)
 - [ ] A02.04 — Create eight named completed examples (A1–A4, B1–B4) using invented names and contact information. (60 min)
-- [ ] A02.05 — Check rent in figures and French words, advance, deposit, separate monthly charge, dates and renewal/termination clauses; compare historical wording. (45 min)
+- [ ] A02.05 — Check rent in figures and French words, advance, deposit, included charges, dates and renewal/termination clauses; compare historical wording. (45 min)
 - [ ] A02.06 — List discrepancies: B2 700,000 vs 750,000 wording, historical communal treatment, duplicate Article 13, equipment or description differences. (30 min)
 - [ ] A02.07 — Submit reference files and a short discrepancy report; mark all outputs draft and not approved for signature. (15 min)
 
@@ -211,9 +215,9 @@ The 2-hour assignment is cancelled. The approved business facts are consolidated
 
 **Personal checklist**
 
-- [ ] A03.01 — Enter all eight base rents and use formulas for six months, quarterly rent, deposit, signing total and monthly communal charge. (30 min)
+- [ ] A03.01 — Enter all eight inclusive rents and use formulas for six months, quarterly rent, deposit, signing total and included monthly component. (30 min)
 - [ ] A03.02 — Build first-of-month and B2 15 January schedules showing signing, billing, due and coverage dates separately. (45 min)
-- [ ] A03.03 — Calculate twelve-month rent and count occupied calendar months for communal fees, including final partial months. (30 min)
+- [ ] A03.03 — Check twelve months of inclusive rent and the included 600,000 FCFA component. Flag irregular periods. (30 min)
 - [ ] A03.04 — Add renewal, split payment, partial payment, advance and overpayment examples; record expected amounts. (30 min)
 - [ ] A03.05 — Flag same-month turnover and 29/30/31 anniversary questions; check the figures independently. (30 min)
 - [ ] A03.06 — Submit formula workbook before T44 discussion; identify any decision that is still pending. (15 min)
@@ -394,7 +398,7 @@ The 2-hour assignment is cancelled. The approved business facts are consolidated
 
 - [ ] A09.01 — Collect eight fictional generated PDFs and their corresponding reference outputs; label versions. (30 min)
 - [ ] A09.02 — Compare apartment descriptions, room/equipment details, prices and tenant placeholders in all eight PDFs. (75 min)
-- [ ] A09.03 — Verify advance/deposit amounts, separate communal fees, dates, French amounts in words and numbering. (55 min)
+- [ ] A09.03 — Verify advance/deposit amounts, included communal charges, dates, French amounts in words and numbering. (55 min)
 - [ ] A09.04 — Review page breaks, signature pages, completeness and historic/new wording distinction; flag unclear clauses. (45 min)
 - [ ] A09.05 — Record expected versus actual for each apartment, attach redacted examples and send correction list; no legal approval claimed. (35 min)
 
@@ -524,7 +528,7 @@ The 2-hour assignment is cancelled. The approved business facts are consolidated
 **Personal checklist**
 
 - [ ] A15.01 — Record a fictional partial payment and compare remaining obligation with A12. (45 min)
-- [ ] A15.02 — Record the 1,000,000 split example; verify rent balance 1,300,000, communal balance zero and credit zero. (45 min)
+- [ ] A15.02 — Verify a 1,000,000 payment against 2,250,000 inclusive rent leaves 1,250,000 outstanding. Flag component allocation for review. (45 min)
 - [ ] A15.03 — Test advance payment and overpayment; verify unallocated credit remains separate. (45 min)
 - [ ] A15.04 — Check reversal/correction and repeated confirmation outcomes; report any duplicate or changed historic record. (40 min)
 - [ ] A15.05 — Compare available receipt example with A28; if T26 not yet ready, mark actual PDF check blocked until T29/A18. (40 min)
@@ -584,7 +588,7 @@ The 2-hour assignment is cancelled. The approved business facts are consolidated
 - [ ] A17.01 — Review invitation, upload instructions, rejection, receipts and deposit refund wording in French. (40 min)
 - [ ] A17.02 — Prepare or review matching English messages; check tone and understandable next steps. (35 min)
 - [ ] A17.03 — Check rent reminder amounts, deadlines and recipients against approved intervals. (35 min)
-- [ ] A17.04 — Propose a separate monthly communal schedule and recipients, explicitly marked pending; avoid sending misleading overdue notices. (40 min)
+- [ ] A17.04 — Propose reminder handling for included charges and recipients for T50. Avoid duplicate notices. (40 min)
 - [ ] A17.05 — Send wording and recommendation early on 24 February for T50/T31 decision; record approval status. (30 min)
 
 **Submit:** `Notification_Review.docx`. Include: French/English samples, reminder matrix.  
@@ -631,7 +635,7 @@ The 2-hour assignment is cancelled. The approved business facts are consolidated
 
 **Personal checklist**
 
-- [ ] A19.01 — Reconcile monthly and annual base rent and communal totals against the independent workbook. (60 min)
+- [ ] A19.01 — Reconcile monthly and annual inclusive rent and its communal component against the independent workbook. (60 min)
 - [ ] A19.02 — Compare expected, received and earned income; ensure deposits do not inflate revenue. (50 min)
 - [ ] A19.03 — Check apartment shared/direct expenses, cash vs incurred costs, budget variance and property totals. (50 min)
 - [ ] A19.04 — Check occupancy, overdue balances, report dates and missing-data or zero-denominator behaviour. (45 min)
@@ -925,11 +929,11 @@ Use a common French draft with standard wording and apartment-specific sections.
 
 **Comparison matrix:** Apartment | Reference version | Generated version | Description matches? | Rent/words match? | Advance/deposit correct? | Communal clause correct? | Dates/notice correct? | Clause numbering | Signature/layout | Issue ID | Result.
 
-**Clause review:** Article | Historical wording summary | Proposed new wording or unchanged | Reason | Source | Approval needed. Examples: historical B1 300,000 vs current 350,000; B2 historic 700,000 figures vs 750,000 words in one variant; conflicting B2 balcony descriptions; duplicated Article 13; older A1/B1 communal collection differs from new separate monthly charge. Verify the landlord's balcony count from the supplied reference rather than assuming a number. Flag rather than silently rewriting legal obligations. Historic B2 terms may include communal charge; inspect the exact signed agreement before migration. Typical annual renewal, notice (three months, formal written channel), individual utilities, repainting, insurance, key return, deposit after inspection and other existing clauses should be compared with the original, not reinvented. Do not treat email reminders as formal legal notices or automatic eviction.
+**Clause review:** Article | Historical wording summary | Proposed new wording or unchanged | Reason | Source | Approval needed. Examples: historical B1 300,000 vs current 350,000; B2 historic 700,000 figures vs 750,000 words in one variant; conflicting B2 balcony descriptions; duplicated Article 13; older A1/B1 communal collection differs from the new inclusive terms. Verify the landlord's balcony count from the supplied reference rather than assuming a number. Flag rather than silently rewriting legal obligations. Historic B2 terms may include communal charge; inspect the exact signed agreement before migration. Typical annual renewal, notice (three months, formal written channel), individual utilities, repainting, insurance, key return, deposit after inspection and other existing clauses should be compared with the original, not reinvented. Do not treat email reminders as formal legal notices or automatic eviction.
 
 ### 6.3 Billing_Validation.xlsx (A03, A12, A13, A15)
 
-**Rates:** Unit | Monthly base | 6-month advance | 3-month rent | Deposit | Signing total | Communal/month | Source. In row 2, use `=B2*6`, `=B2*3`, `=B2*2`, `=C2+E2` in columns C–F; G is 50000. Copy for all eight units. Verify totals independently rather than simply copying the table in §7.
+**Rates:** Unit | Monthly rent including charges | 6-month advance | 3-month rent | Deposit | Signing total | Included/month | Source. In row 2, use `=B2*6`, `=B2*3`, `=B2*2`, `=C2+E2` in columns C–F; G is 50000 already included in B. Copy for all eight units. Verify totals independently rather than simply copying the table in §7.
 
 **Calendar:** Case ID | Unit | Signing date | Move-in | Coverage start | Coverage end inclusive (or clearly label exclusive) | Billing date | Due date | Charge type | Amount | Expected/actual | Issue. Deposit has no invented coverage period. Sample first-of-month and mid-month dates are in §7.
 
@@ -946,7 +950,7 @@ Keep linked reference codes across sheets (not SQL):
 | Contracts | Contract ref, tenancy ref, version, signed date, term source | C001, L001, v1, 2027-01-10, fictional new terms |
 | Obligations | Obligation ref, tenancy ref, type, coverage, due, amount | O001, L001, rent, 15 Jul–14 Oct 2027, 2027-07-05, 2250000 |
 | Payments | Payment ref, tenancy ref, date, amount, method, status | PAY001, L001, 2027-07-05, 1000000, bank, confirmed example |
-| Allocations | Payment ref, obligation ref, allocated amount | PAY001, O001, 950000 |
+| Allocations | Payment ref, obligation ref, allocated amount | PAY001, O001, 1000000 |
 | Deposits | Tenancy ref, required, held, deduction, refund | L001, 1500000, 1500000, 250000, 1250000 |
 | Expenses | Expense ref, category, shared/direct, unit if direct, incurred date, cost, paid | E001, generator, shared, —, 2027-01-20, 200000, 100000 |
 | Opening_Balances | Tenancy ref, cutover, outstanding rent/fee, credit, deposit held, source, method, reconciled | L002, 2027-03-01, 300000/50000, 20000, 700000, fictional statement, opening only, pending |
@@ -960,15 +964,15 @@ For complete history, include original obligations, confirmed payments and alloc
 | Metric | Proposed calculation for review | Example / visual |
 |---|---|---|
 | Occupancy / vacancy | Occupied units ÷ 8 at a stated date; vacant units ÷ 8 | 6/8 = 75%, 25% vacant; cards |
-| Expected rent / communal | Sum obligations on the stated reporting basis, categories separate | 4.45m / 0.4m full-occupancy monthly projection |
-| Actual rent received | Confirmed rent allocations net of reversals; distinguish receipt date and allocation date basis | 950000 rent allocated from 1m payment |
+| Expected rent / communal | Show included charges within total rent | 4.45m inclusive of 0.4m monthly at full occupancy |
+| Actual rent received | Confirmed rent allocations net of reversals; distinguish receipt date and allocation date basis | 1000000 applied to inclusive quarterly rent |
 | Earned rental income | Rent attributable to coverage within period; exact day/rounding pending T51 | Do not use all six months' advance as one month's earnings |
-| Rent / communal collection rate | Amount settled against obligations due in selected cohort ÷ effective due in same cohort | 950000/2250000 = 42.22% for example rent; separate communal 100% |
-| Outstanding / overdue | Effective due minus net allocations; overdue only past due and unsettled | 1300000 remaining; overdue depends on as-of date |
+| Rent / communal collection rate | Amount settled against obligations due in selected cohort ÷ effective due in same cohort | 1000000/2250000 = 44.44% for inclusive rent. Component allocation pending |
+| Outstanding / overdue | Effective due minus net allocations; overdue only past due and unsettled | 1250000 remaining. Overdue depends on as-of date |
 | Deposits held | Receipts minus deductions/refunds and applicable reversals | 1.5m held less 0.25m less 1.25m = zero |
 | Expenses | Sum incurred amounts or paid amounts separately, net corrections | 200000 incurred, 100000 paid |
 | Operating cash flow | Operating cash inflows minus operating cash outflows, excluding deposit flows; show unallocated cash separately | Fictional 1m operating inflow less 0.1m outflow = 0.9m, if fully operating |
-| Operating surplus / margin | Earned operating income less incurred operating costs; margin = surplus ÷ income | Projection 53.6m / 58.2m ≈ 92.1%, not net profit |
+| Operating surplus / margin | Earned operating income less incurred operating costs. Margin = surplus ÷ income | Projected 48.8m / 53.4m ≈ 91.4% before other costs |
 | Apartment profitability | Apartment operating income less direct and allocated shared costs | Shared 200000/8 = 25000 per unit |
 | Budget variance | Actual incurred minus budget (positive = over budget for expenses) | 120000−100000 = 20000 over; bar chart |
 
@@ -992,7 +996,7 @@ One tracker with tabs by feature and a consolidated summary. Test ID | Task ID |
 
 | Test ID | Scenario | Steps | Expected | Actual | Result | Comments |
 |---|---|---|---|---|---|---|
-| U06-01 | Combined payment | On fictional B2, enter 1000000; allocate 950000 rent and 50000 communal; confirm | Rent outstanding 1300000; communal zero; credit zero | Leave blank until test | Not run | Use A12 workbook; report differences |
+| U06-01 | Partial payment | Allocate 1000000 against fictional B2 quarterly rent | 1250000 outstanding and zero credit | Leave blank until test | Not run | Component allocation pending |
 | U03-02 | Expired link | Open expired fictional link supplied by Lead | No access; clear next-step message | Leave blank | Not run | Never use real tenant link |
 
 **Handover_Record:** Date | Release version | Approval status | Approved opening totals by category | Actual reconciled totals | Difference | Owner acceptance | Outstanding issue | Reviewer. Do not record full identity details here.
@@ -1005,7 +1009,7 @@ Guide: 1–2 short pages or a compact illustrated guide, French first: log in sa
 
 All amounts are FCFA, whole numbers. Current prices apply to new standard agreements, not retroactively to historical contracts. Verify these figures in your own workbook.
 
-| Unit | Monthly base | Six-month advance | Quarterly rent | Deposit (2 months) | Signing total | Monthly communal |
+| Unit | Monthly rent including charges | Six-month advance | Quarterly rent | Deposit (2 months) | Signing total | Included per month |
 |---|---:|---:|---:|---:|---:|---:|
 | A1 | 550,000 | 3,300,000 | 1,650,000 | 1,100,000 | 4,400,000 | 50,000 |
 | A2 | 550,000 | 3,300,000 | 1,650,000 | 1,100,000 | 4,400,000 | 50,000 |
@@ -1018,12 +1022,12 @@ All amounts are FCFA, whole numbers. Current prices apply to new standard agreem
 
 ### Worked examples to reproduce, not copy blindly
 
-- **First-of-month B1:** signing rent 2,100,000 + deposit 700,000 = 2,800,000. Move-in 1 February 2027: communal 50,000 due that day; advance covers 1 Feb–31 Jul; next quarterly billed 1 Aug, due 5 Aug, covers 1 Aug–31 Oct. Subsequent quarter billed 1 Nov, due 5 Nov, covers 1 Nov–31 Jan 2028. Twelve occupied calendar months at 50,000 = 600,000 if occupancy ends 31 Jan; deposit not revenue.
-- **Mid-month B2:** signing rent 4,500,000 + deposit 1,500,000 = 6,000,000. Start 15 Jan 2027. First communal 50,000 due 15 Jan. Initial rent covers 15 Jan–14 Jul. Next quarter billed 1 Jul, due 5 Jul, covers 15 Jul–14 Oct. Next billed 1 Oct, due 5 Oct, covers 15 Oct–14 Jan 2028. If ending after occupancy on 14 Jan 2028, the tenancy touches 13 calendar months, so communal totals 650,000 under approved full partial-month rules. Rent 9,000,000; deposit held separately. Ordinary communal charges due on first of month. No second initial communal charge or deposit for uninterrupted renewal.
+- **First-of-month B1:** signing rent 2,100,000 + deposit 700,000 = 2,800,000. Move-in 1 February 2027. The inclusive advance covers 1 Feb–31 Jul; next quarterly billed 1 Aug, due 5 Aug, covers 1 Aug–31 Oct. Subsequent quarter billed 1 Nov, due 5 Nov, covers 1 Nov–31 Jan 2028. The year includes 600,000 in charges within rent.
+- **Mid-month B2:** B2 starts 15 January 2027. Signing requires 4,500,000 FCFA inclusive rent plus 1,500,000 FCFA deposit. The first quarter is billed 1 July, due 5 July and covers 15 July–14 October. The next covers 15 October–14 January. The full year includes 600,000 FCFA of charges within 9,000,000 FCFA rent.
 - **Partial rent:** quarterly B2 obligation 2,250,000; confirmed allocated payment 1,000,000 leaves 1,250,000 outstanding. Past deadline and unpaid portion can be overdue simultaneously.
-- **Combined:** payment 1,000,000, allocate 950,000 to rent and 50,000 to communal; remaining rent 1,300,000, fee zero, credit zero. Do not allocate twice.
+- **Combined:** For a fictional historical agreement with separate obligations, allocate 950,000 FCFA to rent and 50,000 FCFA to charges. For a new B2 quarter, 1,000,000 FCFA paid against 2,250,000 leaves 1,250,000 outstanding. Component allocation awaits approval.
 - **Advance:** before due date, confirm and allocate 2,250,000 to an existing quarterly obligation; outstanding zero, future coverage unchanged. If no eligible obligation, retain available credit rather than fabricating a bill.
-- **Overpayment:** payment 2,400,000, allocate 2,250,000 to rent and 50,000 to communal; 100,000 unallocated credit. Cash received is not automatically earned income.
+- **Overpayment:** payment 2,400,000 against inclusive quarterly rent of 2,250,000 leaves 150,000 unallocated credit.
 - **Overdue:** a 5 July deadline unpaid on 6 July is overdue, assuming no approved adjustment. A fully settled obligation must not trigger another overdue reminder.
 - **Renewal:** continue B2 on 15 Jan 2028 with same tenancy reference; no new six-month advance or deposit; January communal charge must not be duplicated. Exact schedule follows approved renewal rules; flag unresolved calendar cases.
 - **Deposit:** 1,500,000 held, 250,000 approved deduction and 1,250,000 refund leaves zero. No refund above remaining held balance. Do not count deposit as rent or assume deduction is operating revenue; T48 decides classification.
@@ -1034,14 +1038,14 @@ All amounts are FCFA, whole numbers. Current prices apply to new standard agreem
 
 | Metric | Calculation | Amount |
 |---|---|---:|
-| Monthly base rent | 4×550000 + 350000 + 2×750000 + 400000 | 4,450,000 |
-| Annual base rent | Monthly ×12 | 53,400,000 |
-| Monthly communal | 8×50000 | 400,000 |
-| Annual communal | Monthly ×12 | 4,800,000 |
-| Combined monthly | Base + communal | 4,850,000 |
-| Combined annual | 12× combined monthly | 58,200,000 |
+| Monthly inclusive rent | 4×550000 + 350000 + 2×750000 + 400000 | 4,450,000 |
+| Annual inclusive rent | Monthly ×12 | 53,400,000 |
+| Included monthly communal | 8×50000 | 400,000 |
+| Included annual communal | Monthly ×12 | 4,800,000 |
+| Monthly rent excluding charges | 4450000 − 400000 | 4,050,000 |
+| Annual rent excluding charges | 53400000 − 4800000 | 48,600,000 |
 | Annualised expenses | 400000 + 800000 + 1900000 + 3000000/2 | 4,600,000 |
-| Projected annual operating surplus | 58200000 − 4600000 | 53,600,000 |
+| Projected annual operating surplus | 53400000 − 4600000 | 48,800,000 |
 
 Assume stable full occupancy and collection; these are not actual transactions or guaranteed revenue. Maintenance spending is 3,000,000 every two years, so actual supplied annual expenses may be 3,100,000 or 6,100,000 rather than the annualised 4,600,000. Do not call surplus final net profit; other expenses, taxes, vacancy and losses are not established.
 
@@ -1050,7 +1054,7 @@ Assume stable full occupancy and collection; these are not actual transactions o
 - Same-month change of tenants (communal charge policy) and commencement on 29/30/31; T44 decision record.
 - Historical balance reconciliation, exact activation prerequisites and signed evidence; T46.
 - Deposit deduction accounting and deterministic FCFA remainder allocation; T48.
-- Separate communal reminder intervals and recipients; T50.
+- T50 review of any separate notices and recipients against inclusive deadlines.
 - Earned-income day allocation and rounding; T51.
 - Contract wording and necessary legal/privacy/hosting approvals; Lead and appropriate authority, with Mum's essential approval only. Do not claim electronic-signature compliance or enable it for live use. Physical signing remains the approved MVP.
 
@@ -1130,7 +1134,7 @@ Prepare tests as documents first; execute only when the feature is ready. Record
 | U02 | Generate eight apartment contracts | Correct owner-approved descriptions, rental amounts and French words; clause numbering and version preserved | A09 |
 | U03 | Send signing link, upload valid page, reject/re-upload, verify landlord signature | Seven-day scoped link, PDF/JPEG/PNG, ≤20 MB; no auto execution from upload; archive correct document | A11/A18 |
 | U04 | Attempt conflicting tenancy and annual renewal | Conflict rejected; same tenancy ID; no repeated advance rent/deposit | A10/A13 |
-| U05 | Mid-month and final-month billing | Full communal fee per approved policy; due vs coverage dates correct | A13 |
+| U05 | Mid-month and final-month billing | Check inclusive instalments and coverage dates. Refer irregular periods to T44 | A13 |
 | U06 | Record partial/combined/advance/overpayment | Manual allocation and balances exact; no duplicate confirmation | A15 |
 | U07 | Deposit deduction and refund | Held balance reconciles, no over-refund, not rent income | A16 |
 | U08 | Record shared and direct expenses, unpaid expenses and budgets | Eight-way allocation correct; paid vs incurred distinguished; no double count | A16 |
@@ -1188,7 +1192,7 @@ The master list summarises task completion; this table records evidence and stat
 | Task | Assignment | Deadline | Hours | Status | Evidence / deliverable submitted |
 |---|---|---|---:|---|---|
 | [A01](#a01) | Cancelled / superseded | — | 0 | Cancelled | — |
-| [A02](#a02) | Reference Contract Preparation | 16 Dec 2026 | 5 | Not started / unverified | — |
+| [A02](#a02) | Reference Contract Preparation | 16 Dec 2026 | 5 | References approved. Task acceptance pending. | Private workspace |
 | [A03](#a03) | Validate rental, deposit and communal amounts and payment calendar | 23 Dec 2026 | 3 | Not started | — |
 | [A04](#a04) | Prepare apartment inventory and business data dictionary | 30 Dec 2026 | 3 | Not started | — |
 | [A05](#a05) | Prepare fictional tenant, tenancy, payment, deposit and expense records; historical onboarding sample | 06 Jan 2027 | 4 | Not started | — |

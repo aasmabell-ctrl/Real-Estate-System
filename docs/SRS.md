@@ -125,7 +125,7 @@ The system is being developed by one developer, not two.
 
 ### Apartment inventory
 
-| Apartment | Type | Bedrooms | Monthly base rent (FCFA) |
+| Apartment | Type | Bedrooms | Monthly rent including charges (FCFA) |
 |---|---|---:|---:|
 | A1 | Apartment | 2 | 550,000 |
 | A2 | Apartment | 2 | 550,000 |
@@ -136,7 +136,7 @@ The system is being developed by one developer, not two.
 | B3 | Duplex | 3 | 750,000 |
 | B4 | One-bedroom studio | 1 | 400,000 |
 
-All prices exclude communal charges.
+All quoted rents include communal charges for new agreements.
 
 Use the landlord's supplied apartment descriptions as the authoritative source for new agreements.
 
@@ -192,11 +192,11 @@ Ordinary automated email reminders are not substitutes for legally required noti
 
 ### BR-002 — Initial rental payments
 
-Tenants shall pay six months' base rent upfront when signing their agreement.
+Tenants shall pay six months of inclusive rent upfront at signing.
 
 Formula:
 
-`initial_advance_rent = monthly_base_rent × 6`
+`initial_advance_rent = monthly_rent_including_charges × 6`
 
 ### BR-003 — Subsequent rental payments
 
@@ -204,7 +204,7 @@ After the initial six-month period, rent shall be payable quarterly in advance.
 
 Formula:
 
-`quarterly_rent = monthly_base_rent × 3`
+`quarterly_rent = monthly_rent_including_charges × 3`
 
 Approved billing rules:
 
@@ -227,27 +227,19 @@ Do not confuse billing dates, payment deadlines and rental coverage periods.
 
 ### BR-004 — Communal charges
 
-- Every occupied apartment incurs a monthly communal charge of 50,000 FCFA.
-- Communal charges are separate from base rent.
-- Communal charges shall be billed monthly.
-- Communal charges are normally payable on the first. For a move-in after the first, the full initial charge is due on the move-in date.
-- A full 50,000 FCFA communal charge applies even when a tenant moves in halfway through the month.
-- Communal charges shall not be prorated for partial initial months.
-- The full charge also applies to the final partial month; avoid duplicating the charge when a continuous tenancy renews.
-- Communal charges shall have independent obligations, payment allocations, balances and histories.
-- Individual tenant water and electricity consumption is excluded.
+For new agreements, the quoted monthly rent includes 50,000 FCFA in communal charges per tenant. Collect six months of inclusive rent at signing, then three months in advance each quarter. The included component is 300,000 FCFA at signing and 150,000 FCFA per quarter. Charge each instalment once.
 
-The current approved monthly communal charge arrangement supersedes the historical six-month and quarterly communal charge wording for new agreements.
+Track the communal component for reporting. Individual water and electricity consumption remains separate. Confirm partial periods, turnover and allocation of the included component before implementing affected cases. See [ADR-032](DECISIONS.md#adr-032--inclusive-rent-and-communal-charges).
 
 Historical signed agreements must remain unchanged.
 
 ### BR-005 — Security deposits
 
-The security deposit shall equal two months' base rent, excluding communal charges.
+The deposit equals two months of inclusive rent and is due at signing. Renewal requires neither a new deposit nor another six-month advance.
 
 Formula:
 
-`security_deposit = monthly_base_rent × 2`
+`security_deposit = monthly_rent_including_charges × 2`
 
 Security deposits shall be tracked as refundable liabilities rather than rental revenue.
 
@@ -265,7 +257,7 @@ Property condition inspections shall continue to take place outside the applicat
 
 ### BR-006 — Standard financial amounts
 
-| Apartment | Monthly rent | Initial advance rent | Quarterly rent | Security deposit |
+| Apartment | Monthly rent including charges | Initial advance rent | Quarterly rent | Security deposit |
 |---|---:|---:|---:|---:|
 | A1 | 550,000 | 3,300,000 | 1,650,000 | 1,100,000 |
 | A2 | 550,000 | 3,300,000 | 1,650,000 | 1,100,000 |
@@ -276,7 +268,7 @@ Property condition inspections shall continue to take place outside the applicat
 | B3 | 750,000 | 4,500,000 | 2,250,000 | 1,500,000 |
 | B4 | 400,000 | 2,400,000 | 1,200,000 | 800,000 |
 
-All amounts are in FCFA and exclude communal charges.
+All amounts are in FCFA. The monthly rent, advance and quarterly figures already include charges.
 
 ### BR-007 — Rental price changes
 
@@ -453,7 +445,7 @@ The system shall:
 - Calculate initial advance rent.
 - Calculate quarterly rent.
 - Calculate security deposits.
-- Populate monthly communal charges.
+- Show the included monthly communal component.
 - Convert monetary amounts into appropriate French words.
 - Provide a contract preview.
 - Allow landlord approval.
@@ -468,12 +460,12 @@ The approved template for future agreements shall reflect:
 1. The landlord's current rental prices.
 2. Six months' initial advance rent.
 3. Quarterly subsequent rent payable by the fifth.
-4. Monthly communal charges normally payable on the first, with the initial mid-month charge due on move-in.
-5. Security deposits calculated using two months' base rent.
+4. Communal charges included in the six-month advance and subsequent quarterly rent.
+5. Security deposits calculated using two months of inclusive rent.
 6. The landlord's current apartment descriptions.
 7. Corrected duplicate Article 13 numbering, including subsequent numbering and references where necessary.
 
-The final revised legal wording remains subject to landlord approval.
+The owner confirmed Asma and landlord approval of the private A02 business references. Legal validation was reported and awaits independent verification of its scope. Final production wording remains subject to landlord approval.
 
 Do not alter existing signed agreements.
 
@@ -557,7 +549,7 @@ Generate and maintain separate financial obligations for:
 
 - Initial advance rent.
 - Subsequent quarterly rent.
-- Monthly communal charges.
+- The communal component included in each rent instalment.
 - Security deposits.
 
 Each obligation shall identify:
@@ -646,7 +638,7 @@ The landlord shall decide how received money is allocated.
 
 Do not automatically prioritise rent, communal charges or security deposits without landlord selection.
 
-Example:
+Example for a historical agreement with separate obligations:
 
 A tenant owes:
 
@@ -727,7 +719,7 @@ Approved rental reminder schedule:
 | 7 days overdue | Yes | Yes |
 | 30 days overdue | Yes | Yes |
 
-Communal charges shall use an independent monthly notification schedule.
+Communal reminders await T50 review against the inclusive rent schedule.
 
 Notification configuration shall support separate reminder intervals for rent and communal charges.
 
@@ -1032,9 +1024,9 @@ At full occupancy and full collection:
 
 | Category | Monthly (FCFA) | Annual (FCFA) |
 |---|---:|---:|
-| Base rent | 4,450,000 | 53,400,000 |
-| Communal charges | 400,000 | 4,800,000 |
-| Total potential revenue | 4,850,000 | 58,200,000 |
+| Rent excluding communal charges | 4,050,000 | 48,600,000 |
+| Included communal charges | 400,000 | 4,800,000 |
+| Total potential revenue | 4,450,000 | 53,400,000 |
 
 ### 8.2 Supplied operating expenses
 
@@ -1050,11 +1042,11 @@ Do not invent individual costs within the combined expense estimate.
 
 ### 8.3 Projected operating performance
 
-- Annual potential revenue: 58,200,000 FCFA.
+- Annual potential revenue: 53,400,000 FCFA.
 - Annualised operating expenses: 4,600,000 FCFA.
-- Estimated annual operating surplus: 53,600,000 FCFA.
-- Estimated average monthly operating surplus: approximately 4,466,667 FCFA.
-- Estimated operating margin: approximately 92.1%.
+- Estimated annual operating surplus: 48,800,000 FCFA.
+- Estimated average monthly operating surplus: approximately 4,066,667 FCFA.
+- Estimated operating margin: approximately 91.4%.
 
 These projections assume full occupancy, full collection and the supplied operating expenses.
 
@@ -1276,7 +1268,7 @@ Agreement complete → Verify execution → Activate tenancy → Generate obliga
 
 ### Billing
 
-Active tenancy → Generate rent obligations → Generate communal obligations → Track due dates
+Active tenancy → Generate inclusive rent instalments → Track due dates
 
 ### Manual payment allocation
 
@@ -1315,8 +1307,8 @@ Use fictional data. Each case requires the system and relevant test environment 
 | UAT-006 | FR-BILL-001 | B2 tenancy exists | Calculate quarterly rent | Amount is 2,250,000 FCFA |
 | UAT-007 | FR-BILL-001 | Quarterly period approaching | Generate obligation | Billing date is first and due date fifth |
 | UAT-008 | FR-BILL-001 | Tenancy starts January 15 | Generate next quarterly obligation | Billed July 1, due July 5, coverage starts July 15 |
-| UAT-009 | FR-BILL-001 | Tenancy starts mid-month | Generate initial communal charge | Full 50,000 FCFA is due |
-| UAT-010 | FR-DEP-001 | B2 selected | Calculate deposit | Deposit is 1,500,000 FCFA excluding communal charges |
+| UAT-009 | FR-BILL-001 | Tenancy starts mid-month | Check the six-month advance | Includes 300,000 FCFA in charges with no extra move-in bill |
+| UAT-010 | FR-DEP-001 | B2 selected | Calculate deposit | Deposit is 1,500,000 FCFA based on inclusive rent |
 | UAT-011 | FR-PROP-001 | Active tenancy exists | Create overlapping tenancy for same apartment | Overlap is rejected |
 | UAT-012 | FR-SIGN-001 | Approved fictional contract exists | Send physical signing instructions | Tenant receives agreement and instructions |
 | UAT-013 | FR-SIGN-001 | Valid time-limited link exists | Upload signed page | Validated page is associated with correct contract |
@@ -1324,7 +1316,8 @@ Use fictional data. Each case requires the system and relevant test environment 
 | UAT-015 | FR-ESIGN-001 | Production legal or technical validation incomplete | Attempt electronic signing | Feature remains disabled; physical signing remains available |
 | UAT-016 | FR-PAY-001 | Outstanding obligation exists | Record partial payment | Confirmed payment and remaining balance are correct |
 | UAT-017 | FR-PAY-001 | Outstanding obligation exists | Record full payment | Confirmed payment settles the obligation |
-| UAT-018 | FR-ALLOC-001 | Rent 550,000 and charges 50,000 outstanding | Record 300,000 and allocate 250,000 to rent and 50,000 to charges | Balances are 300,000 and zero |
+| UAT-018 | FR-ALLOC-001 | Historical separate rent 550,000 and charges 50,000 outstanding | Record 300,000 and allocate 250,000 to rent and 50,000 to charges | Balances are 300,000 and zero |
+| UAT-018a | FR-ALLOC-001 | New B2 quarter of 2,250,000 FCFA | Apply 1,000,000 FCFA to the instalment | Total outstanding is 1,250,000 FCFA. Component allocation awaits approval |
 | UAT-019 | FR-ALLOC-001 | Confirmed payment exceeds selected allocation | Allocate part of payment | Remaining amount is identifiable as credit |
 | UAT-020 | FR-REC-001 | New payment confirmed | Process receipt | One PDF receipt reflects received money and allocations |
 | UAT-021 | FR-REC-001 | Receipt already issued | Retry receipt job | No duplicate receipt is issued |
@@ -1375,11 +1368,11 @@ The following table supersedes the unresolved decisions in earlier documentation
 | ID | Decision | Status |
 |---|---|---|
 | TBD-001 | Collect contract-required tenant information, including identity information and email addresses. | Approved |
-| TBD-002 | Update future contract templates to reflect current prices, monthly communal charges and corrected article numbering. | Approved; final legal wording requires landlord approval |
-| TBD-003 | Security deposit equals two months' base rent, excluding communal charges. | Approved |
-| TBD-004 | Communal charges are normally due on the first; an initial mid-month charge is due on move-in. | Approved |
+| TBD-002 | Update future contract templates to reflect current prices, included communal charges and corrected article numbering. | Approved; final legal wording requires landlord approval |
+| TBD-003 | Security deposit equals two months' base rent, excluding communal charges. | Superseded by ADR-032 |
+| TBD-004 | Communal charges are normally due on the first; an initial mid-month charge is due on move-in. | Superseded by ADR-032 |
 | TBD-005 | Quarterly rent billed on the first and payable by the fifth, including mid-month tenancies. | Approved |
-| TBD-006 | Full communal charge applies regardless of the initial move-in date. | Approved |
+| TBD-006 | Full communal charge applies regardless of the initial move-in date. | Superseded by ADR-032 |
 | TBD-007 | Physical signing with tenant-uploaded scanned signature pages and landlord verification. | Approved |
 | TBD-008 | Documenso production licensing, certificates and electronic signature compliance. | Deferred |
 | TBD-009 | Proposed rental payment reminder intervals. | Approved |

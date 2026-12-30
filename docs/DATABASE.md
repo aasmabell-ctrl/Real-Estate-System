@@ -1,6 +1,6 @@
 # DASSO database specification
 
-Version 1.0 design baseline. Business decisions marked approved are requirements; field layouts, exclusion implementation, and operational mechanisms are proposed designs subject to implementation validation. The T03 foundation published on `origin/main` in [commit `917b518`](https://github.com/aasmabell-ctrl/Real-Estate-System/commit/917b518a0d65bac2800499da2923e27c3d1d0cd7) creates four isolated PostgreSQL 17 development databases with restricted service roles, and Identity has a custom-user initial migration that is not applied automatically. The foundation implementation snapshot was independently re-reviewed before commit at the corrected combined T02/T03 69-path aggregate `4c1523aa21e774a05a5a51b5d840f12e2e4a663d8ce477bae182b7fcb9da96ff`, based on `c4500508d7b7b0228597949008469df86ffd27e6`. The proposed business/domain schemas, constraints and migrations described in this specification remain unimplemented. Commit and push do not imply a PR, merge, deployment or owner acceptance; CI remains pending T04.
+Version 1.0 design baseline. Business decisions marked approved are requirements; field layouts, exclusion implementation, and operational mechanisms are proposed designs subject to implementation validation. The T03 foundation published on `origin/main` in [commit `917b518`](https://github.com/aasmabell-ctrl/Real-Estate-System/commit/917b518a0d65bac2800499da2923e27c3d1d0cd7) creates four isolated PostgreSQL 17 development databases with restricted service roles, and Identity has custom-user and email identity migrations. Apply them explicitly to the Identity database. The foundation implementation snapshot was independently re-reviewed before commit at the corrected combined T02/T03 69-path aggregate `4c1523aa21e774a05a5a51b5d840f12e2e4a663d8ce477bae182b7fcb9da96ff`, based on `c4500508d7b7b0228597949008469df86ffd27e6`. The hosted T04 Compose job passed database ownership and isolation, restart persistence, and routing after the workflow fix. The subsequent run passed Compose and draft contract checks. The proposed business schemas, constraints and migrations remain unimplemented. See [CI run 51971486602](https://github.com/aasmabell-ctrl/Real-Estate-System/actions/runs/51971486602).
 
 ## Contents
 
@@ -10,7 +10,7 @@ Version 1.0 design baseline. Business decisions marked approved are requirements
 
 Identity owns accounts and authentication; Tenancy owns property, tenant and contractual records; Finance owns obligations, cash transactions, allocations, deposits, expenses and receipts; Notifications owns delivery records. Each service has independent Django migrations, database role and access restricted to its own database. Deploy migrations per owner with tested backup and rollback procedures; do not assume rollback can erase issued financial or legal history. Documenso's storage and credentials are separate from the four core databases.
 
-Finance stores whole FCFA as BIGINT and preserves original records and immutable snapshots. The financial transaction and outbox event commit locally together; cross-service steps are eventually consistent. Forecasts remain clearly labelled and are not seeded as actual transactions. Charge initial rent and deposit at signing, retain the tenancy identifier on renewal and do not recreate initial obligations. For the January 15 example, the January 2027–January 2028 occupancy incurs 13 full calendar-month communal charges, with the first due on move-in and no duplicate charge for a continuous renewal.
+Finance stores whole FCFA as BIGINT and preserves original records and immutable snapshots. The financial transaction and outbox event commit locally together; cross-service steps are eventually consistent. Forecasts remain clearly labelled and are not seeded as actual transactions. Charge initial rent and deposit at signing, retain the tenancy identifier on renewal and do not recreate initial obligations. Apply [ADR-032](DECISIONS.md#adr-032--inclusive-rent-and-communal-charges) to new agreements. The quoted rent includes the communal component.
 
 ## Approved database architecture
 
@@ -62,8 +62,8 @@ The following decisions have been explicitly approved by the developer.
 | DB-TBD-002 | Archive tenant records rather than permanently deleting relevant historical records, subject to lawful retention requirements. |
 | DB-TBD-003 | Preserve official apartment rental price history. |
 | DB-TBD-004 | Retain the same tenancy record when an agreement renews. |
-| DB-TBD-005 | If a tenant moves in after the first day of the month, the initial communal charge is due on their move-in date. |
-| DB-TBD-006 | Charge the full 50,000 FCFA communal charge for the tenant's final partial month. |
+| DB-TBD-005 | Historical rule superseded by ADR-032. Mid-month move-in triggered a separate charge on move-in. |
+| DB-TBD-006 | Historical rule superseded by ADR-032. The final partial month attracted a full 50,000 FCFA charge. |
 
 Additional previously approved requirements:
 
@@ -238,7 +238,7 @@ Use anonymised or fictional examples throughout the documentation.
 
 ## Database acceptance tests
 
-The following planned database-level and application-level tests use fictional data. The local foundation implements the isolation and persistence checks corresponding to items 37 and 40; the business/domain acceptance tests and other listed scenarios remain unimplemented. Passing the local foundation checks does not satisfy later CI, feature acceptance or release gates.
+The foundation tests use fictional data. T03 covers database isolation and persistence (37 and 40). T07 adds checks for duplicate delivery, ordering, retry and worker concurrency (30–34). Business acceptance scenarios remain planned. See the [delivery guide](../services/service_passes/README.md#event-delivery-and-jobs).
 
 1. Duplicate apartment reference rejection.
 2. Concurrent overlapping tenancy rejection.
@@ -249,8 +249,8 @@ The following planned database-level and application-level tests use fictional d
 7. Prevention of duplicate security deposits on renewal.
 8. Correct initial six-month rent calculations.
 9. Correct quarterly rent calculations.
-10. Correct initial partial-month communal charge.
-11. Correct final partial-month communal charge.
+10. Included charges in the initial advance without a separate move-in bill.
+11. Included charges in the final scheduled quarter without a duplicate calendar charge.
 12. Prevention of duplicate communal charges during continuous tenancy renewals.
 13. Partial payment allocation.
 14. Full payment allocation.
